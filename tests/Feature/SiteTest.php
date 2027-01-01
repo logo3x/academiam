@@ -37,6 +37,17 @@ class SiteTest extends TestCase
         }
     }
 
+    public function test_responses_carry_the_security_policy(): void
+    {
+        $policy = $this->get('/')->assertOk()->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString("script-src 'self';", $policy);
+        $this->assertStringContainsString('form-action \'self\' https://checkout.wompi.co', $policy);
+        $this->assertStringContainsString("'unsafe-eval'", $this->get('/admin/login')->headers->get('Content-Security-Policy'));
+
+        $private = $this->actingAs(User::factory()->withConsent()->create())->get('/mi-cuenta')->assertOk();
+        $this->assertStringContainsString('no-store', $private->headers->get('Cache-Control'));
+    }
+
     public function test_catalog_filters_and_hides_drafts(): void
     {
         $visible = Course::factory()->create(['title' => 'Bioseguridad básica', 'hours' => 10]);

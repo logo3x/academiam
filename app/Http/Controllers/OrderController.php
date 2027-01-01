@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Http\Requests\ReceiptRequest;
 use App\Models\Order;
 use App\Services\CustomerRequestService;
+use App\Services\OrderFulfillment;
 use App\Services\StaffNotifier;
 use App\Services\WompiGateway;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -41,30 +40,11 @@ class OrderController extends Controller
         return redirect()->away($wompi->checkoutUrl($order));
     }
 
-    public function receipt(ReceiptRequest $request, Order $order, StaffNotifier $staff): RedirectResponse
+    public function receipt(ReceiptRequest $request, Order $order, OrderFulfillment $fulfillment, StaffNotifier $staff): RedirectResponse
     {
         $this->ensureOwner($request, $order);
 
-        $canUpload = $order->payment_method === PaymentMethod::Transfer
-            && ($order->canBePaid() || $order->status === OrderStatus::UnderReview);
-
-        if (! $canUpload) {
-            return back()->withErrors(['order' => 'Esta orden no está esperando un soporte.']);
-        }
-
-        $previousReceipt = $order->receipt_path;
-
-        $order->update([
-            'receipt_path' => $request->file('receipt')->store('receipts', 'local'),
-            'transfer_reference' => $request->validated('transfer_reference'),
-            'status' => OrderStatus::UnderReview,
-            'review_notes' => null,
-        ]);
-
-        if ($previousReceipt) {
-            Storage::disk('local')->delete($previousReceipt);
-        }
-
+        $fulfillment->submitReceipt($order, $request->file('receipt'), $request->validated('transfer_reference'));
         $staff->transferToVerify($order);
 
         return back()->with('status', 'Recibimos el soporte. Te avisaremos por correo cuando verifiquemos el abono.');

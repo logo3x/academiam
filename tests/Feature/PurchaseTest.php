@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\EnrollmentStatus;
 use App\Enums\OrderStatus;
+use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Models\Bundle;
 use App\Models\Coupon;
@@ -19,6 +20,7 @@ use App\Notifications\OrderPaid;
 use App\Services\OrderFulfillment;
 use App\Services\WompiGateway;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
@@ -39,6 +41,9 @@ class PurchaseTest extends TestCase
 
     private Course $course;
 
+    /** Lo que Wompi responde al consultar cada transacción. @var array<string, array<string, mixed>> */
+    private array $gatewayTransactions = [];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -48,6 +53,11 @@ class PurchaseTest extends TestCase
             'public_key' => 'pub_test_x', 'private_key' => 'prv_test_x', 'integrity_secret' => 'integridad', 'events_secret' => 'eventos',
         ]]);
         Http::preventStrayRequests();
+        Http::fake(function (Request $request) {
+            $transaction = $this->gatewayTransactions[basename($request->url())] ?? null;
+
+            return $transaction ? Http::response(['data' => $transaction]) : null;
+        });
         Notification::fake();
 
         $this->user = User::factory()->withConsent()->create();
@@ -58,10 +68,12 @@ class PurchaseTest extends TestCase
     private function event(Payment $payment, string $status = 'APPROVED', ?int $cents = null, string $id = 'tx-1'): array
     {
         $cents ??= $payment->amount * 100;
+        $transaction = ['id' => $id, 'status' => $status, 'amount_in_cents' => $cents, 'reference' => $payment->reference, 'currency' => 'COP', 'payment_method_type' => 'PSE'];
+        $this->gatewayTransactions[$id] = $transaction;
 
         return [
             'event' => 'transaction.updated',
-            'data' => ['transaction' => ['id' => $id, 'status' => $status, 'amount_in_cents' => $cents, 'reference' => $payment->reference, 'currency' => 'COP', 'payment_method_type' => 'PSE']],
+            'data' => ['transaction' => $transaction],
             'timestamp' => 1800000000,
             'signature' => [
                 'properties' => ['transaction.id', 'transaction.status', 'transaction.amount_in_cents'],
@@ -124,6 +136,45 @@ class PurchaseTest extends TestCase
         $this->postJson('/webhooks/wompi', [])->assertForbidden();
 
         $this->assertDatabaseEmpty('enrollments');
+    }
+
+    public function test_a_signed_event_cannot_be_moved_to_another_order(): void
+    {
+        $paid = $this->onlinePayment();
+        $unpaid = Order::factory()->for(User::factory()->withConsent())->for($this->course)->create();
+        app(WompiGateway::class)->checkoutUrl($unpaid);
+
+        $event = $this->event($paid);
+        $event['data']['transaction']['reference'] = $unpaid->payments()->sole()->reference;
+        $this->postJson('/webhooks/wompi', $event)->assertOk();
+
+        $this->assertSame(OrderStatus::Pending, $unpaid->fresh()->status);
+        $this->assertSame(OrderStatus::Paid, $paid->order->fresh()->status);
+    }
+
+    public function test_the_webhook_asks_for_a_retry_when_the_gateway_does_not_answer(): void
+    {
+        $event = $this->event($this->onlinePayment());
+        $this->gatewayTransactions = [];
+        Http::fake(['*/transactions/tx-1' => Http::failedConnection()]);
+
+        $this->postJson('/webhooks/wompi', $event)->assertServiceUnavailable();
+        $this->assertDatabaseEmpty('enrollments');
+    }
+
+    public function test_a_late_receipt_does_not_reopen_an_approved_order(): void
+    {
+        Storage::fake('local');
+        $order = Order::factory()->for($this->user)->for($this->course)->create(['payment_method' => PaymentMethod::Transfer]);
+        $stale = Order::query()->find($order->id);
+        $order->update(['status' => OrderStatus::Paid, 'paid_at' => now()]);
+
+        $this->assertThrows(
+            fn () => app(OrderFulfillment::class)->submitReceipt($stale, UploadedFile::fake()->image('soporte.png'), 'ABC'),
+            ValidationException::class,
+        );
+        $this->assertSame(OrderStatus::Paid, $order->fresh()->status);
+        $this->assertSame([], Storage::disk('local')->allFiles());
     }
 
     public function test_a_different_amount_does_not_activate_access(): void

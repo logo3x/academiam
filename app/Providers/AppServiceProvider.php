@@ -45,7 +45,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
+        Model::shouldBeStrict(! $this->app->isProduction());
 
         foreach (self::ADMIN_ONLY_MODELS as $model) {
             Gate::policy($model, AdminOnlyPolicy::class);
@@ -62,6 +62,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(20)->by($request->ip()),
         ]);
         RateLimiter::for('forms', fn (Request $request): Limit => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
+        /* También frena a quien prueba cupones al azar. */
+        RateLimiter::for('checkout', fn (Request $request): Limit => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('verification', fn (Request $request): Limit => Limit::perMinute(30)->by($request->ip()));
     }
 }

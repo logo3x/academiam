@@ -5,11 +5,13 @@ namespace App\Services;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\Payment;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Throwable;
 
 class WompiGateway
 {
@@ -214,6 +216,10 @@ class WompiGateway
 
     private function http(): PendingRequest
     {
-        return Http::baseUrl(config('services.wompi.base_url'))->acceptJson()->connectTimeout(5)->timeout(10);
+        return Http::baseUrl(config('services.wompi.base_url'))
+            ->acceptJson()
+            ->connectTimeout(3)
+            ->timeout(8)
+            ->retry(2, 300, fn (Throwable $exception): bool => $exception instanceof ConnectionException, throw: false);
     }
 }

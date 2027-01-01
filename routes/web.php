@@ -42,7 +42,7 @@ Route::middleware('throttle:verification')->group(function () {
     Route::get('verificar/{certificate:code}', [CertificateController::class, 'show'])->name('certificates.show');
 });
 
-Route::post('webhooks/wompi', [PaymentController::class, 'webhook'])->name('webhooks.wompi');
+Route::post('webhooks/wompi', [PaymentController::class, 'webhook'])->middleware('throttle:120,1')->name('webhooks.wompi');
 Route::get('pago/resultado', [PaymentController::class, 'handleReturn'])->middleware('throttle:20,1')->name('payments.return');
 
 Route::middleware('guest')->group(function () {
@@ -75,14 +75,14 @@ Route::middleware('auth')->group(function () {
         Route::put('mi-cuenta', [AccountController::class, 'update'])->name('account.update');
         Route::put('mi-cuenta/clave', [AccountController::class, 'password'])->middleware('throttle:forms')->name('account.password');
 
-        Route::get('comprar/{type}/{slug}', [CheckoutController::class, 'create'])->whereIn('type', ['curso', 'paquete'])->name('checkout.create');
+        Route::get('comprar/{type}/{slug}', [CheckoutController::class, 'create'])->whereIn('type', ['curso', 'paquete'])->middleware('throttle:checkout')->name('checkout.create');
         Route::post('comprar/{type}/{slug}', [CheckoutController::class, 'store'])->whereIn('type', ['curso', 'paquete'])->middleware('throttle:forms')->name('checkout.store');
 
         Route::get('mis-compras', [OrderController::class, 'index'])->name('orders.index');
         Route::get('mis-compras/{order:token}', [OrderController::class, 'show'])->name('orders.show');
-        Route::post('mis-compras/{order:token}/pagar', [OrderController::class, 'pay'])->name('orders.pay');
+        Route::post('mis-compras/{order:token}/pagar', [OrderController::class, 'pay'])->middleware('throttle:forms')->name('orders.pay');
         Route::post('mis-compras/{order:token}/soporte', [OrderController::class, 'receipt'])->middleware('throttle:forms')->name('orders.receipt');
-        Route::post('mis-compras/{order:token}/retracto', [OrderController::class, 'withdraw'])->name('orders.withdraw');
+        Route::post('mis-compras/{order:token}/retracto', [OrderController::class, 'withdraw'])->middleware('throttle:forms')->name('orders.withdraw');
 
         Route::middleware('verified')->group(function () {
             Route::get('mis-cursos', [ClassroomController::class, 'index'])->name('classroom.index');

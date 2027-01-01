@@ -140,6 +140,12 @@ class Order extends Model
         return in_array($this->status, [OrderStatus::Pending, OrderStatus::Rejected], true);
     }
 
+    public function acceptsReceipt(): bool
+    {
+        return $this->payment_method === PaymentMethod::Transfer
+            && ($this->canBePaid() || $this->status === OrderStatus::UnderReview);
+    }
+
     /** Último día para ejercer el retracto: cinco días hábiles después de la compra. */
     public function withdrawalDeadline(): ?CarbonInterface
     {

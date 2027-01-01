@@ -11,7 +11,9 @@ use App\Models\User;
 use App\Notifications\OrderPaid;
 use App\Notifications\OrderRefunded;
 use App\Notifications\OrderRejected;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -35,6 +37,32 @@ class OrderFulfillment
 
             $order->user->notify(new OrderPaid($order));
         });
+    }
+
+    /** Se bloquea la orden para que un soporte tardío no reabra una que ya se aprobó. */
+    public function submitReceipt(Order $order, UploadedFile $receipt, string $reference): void
+    {
+        $previousReceipt = DB::transaction(function () use ($order, $receipt, $reference): ?string {
+            $order = Order::query()->lockForUpdate()->findOrFail($order->id);
+
+            if (! $order->acceptsReceipt()) {
+                throw ValidationException::withMessages(['order' => 'Esta orden no está esperando un soporte.']);
+            }
+
+            $previousReceipt = $order->receipt_path;
+            $order->update([
+                'receipt_path' => $receipt->store('receipts', 'local'),
+                'transfer_reference' => $reference,
+                'status' => OrderStatus::UnderReview,
+                'review_notes' => null,
+            ]);
+
+            return $previousReceipt;
+        });
+
+        if ($previousReceipt) {
+            Storage::disk('local')->delete($previousReceipt);
+        }
     }
 
     /** El administrador confirma que el abono llegó al banco. */

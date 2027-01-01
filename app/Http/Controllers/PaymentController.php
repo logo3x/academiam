@@ -21,8 +21,30 @@ class PaymentController extends Controller
         }
 
         if (($event['event'] ?? null) === 'transaction.updated') {
-            $this->wompi->applyTransaction($event['data']['transaction']);
+            return $this->confirmWithGateway((string) $event['data']['transaction']['id']);
         }
+
+        return response()->json(['received' => true]);
+    }
+
+    /**
+     * La firma no cubre la referencia de la orden, así que el aviso solo indica qué transacción consultar.
+     * Si Wompi no responde se devuelve un error para que repita el aviso.
+     */
+    private function confirmWithGateway(string $transactionId): JsonResponse
+    {
+        try {
+            $transaction = $this->wompi->findTransaction($transactionId);
+        } catch (ConnectionException $exception) {
+            report($exception);
+            $transaction = null;
+        }
+
+        if (! $transaction) {
+            return response()->json(['message' => 'No se pudo confirmar la transacción.'], 503);
+        }
+
+        $this->wompi->applyTransaction($transaction);
 
         return response()->json(['received' => true]);
     }

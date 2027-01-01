@@ -5,6 +5,7 @@ namespace App\Filament\Widgets;
 use App\Enums\CertificateStatus;
 use App\Enums\OrderStatus;
 use App\Enums\RequestStatus;
+use App\Filament\Resources\CustomerRequests\CustomerRequestResource;
 use App\Models\Certificate;
 use App\Models\CustomerRequest;
 use App\Models\Enrollment;
@@ -28,13 +29,17 @@ class AcademyStats extends StatsOverviewWidget
         $openRequests = CustomerRequest::query()->where('status', RequestStatus::Open);
         $overdue = (clone $openRequests)->where('due_on', '<', today())->count();
 
-        return [
+        $failedJobs = app('queue.failer')->count();
+
+        return array_filter([
             Stat::make('Ventas del mes', Money::format((int) Order::query()->where('status', OrderStatus::Paid)->where('paid_at', '>=', $monthStart)->sum('total'))),
             Stat::make('Matrículas nuevas', Enrollment::query()->where('created_at', '>=', $monthStart)->count()),
             Stat::make('Constancias emitidas', Certificate::query()->where('status', CertificateStatus::Valid)->where('issued_at', '>=', $monthStart)->count()),
             Stat::make('Solicitudes por responder', $openRequests->count())
                 ->description($overdue ? "{$overdue} fuera de plazo" : 'Ninguna fuera de plazo')
-                ->color($overdue ? 'danger' : 'gray'),
-        ];
+                ->color($overdue ? 'danger' : 'gray')
+                ->url(CustomerRequestResource::getUrl()),
+            $failedJobs ? Stat::make('Correos sin enviar', $failedJobs)->description('Revisa la configuración del correo')->color('danger') : null,
+        ]);
     }
 }

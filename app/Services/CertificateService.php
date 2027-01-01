@@ -74,15 +74,19 @@ class CertificateService
 
     public function revoke(Certificate $certificate, string $reason): void
     {
-        if ($certificate->status !== CertificateStatus::Valid) {
-            throw ValidationException::withMessages(['certificate' => 'Solo se puede anular una constancia vigente.']);
-        }
+        DB::transaction(function () use ($certificate, $reason): void {
+            $certificate = Certificate::query()->lockForUpdate()->findOrFail($certificate->id);
 
-        $certificate->update([
-            'status' => CertificateStatus::Revoked,
-            'status_reason' => $reason,
-            'revoked_at' => now(),
-        ]);
+            if ($certificate->status !== CertificateStatus::Valid) {
+                throw ValidationException::withMessages(['certificate' => 'Solo se puede anular una constancia vigente.']);
+            }
+
+            $certificate->update([
+                'status' => CertificateStatus::Revoked,
+                'status_reason' => $reason,
+                'revoked_at' => now(),
+            ]);
+        });
     }
 
     public function pdf(Certificate $certificate): PdfDocument
