@@ -1,9 +1,80 @@
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #152c49;
+    --color-brand: #08478a;
+    --color-brand-dark: #06366a;
+    --color-indigo-care: #1c396b;
+    --color-slate-care: #4a5f82;
+    --color-mist: #f5f7fa;
+    --color-sky-care: #e9f0f8;
+    --color-line: #d5deea;
+}
+
+@layer base {
+    body {
+        @apply bg-white text-[15px] leading-relaxed text-navy antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2 text-sm font-semibold transition-colors;
+    }
+
+    .btn-primary {
+        @apply bg-brand text-white hover:bg-brand-dark;
+    }
+
+    .btn-secondary {
+        @apply border border-line bg-white text-navy hover:bg-sky-care;
+    }
+
+    .card {
+        @apply rounded-lg border border-line bg-white p-5 sm:p-6;
+    }
+
+    .input {
+        @apply mt-1 block min-h-11 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-navy focus:border-brand;
+    }
+
+    .prose-care {
+        @apply space-y-4;
+    }
+
+    .prose-care :where(h2, h3) {
+        @apply pt-2 text-lg font-semibold;
+    }
+
+    .prose-care ul {
+        @apply list-disc space-y-1 pl-6;
+    }
+
+    .prose-care ol {
+        @apply list-decimal space-y-1 pl-6;
+    }
+
+    .prose-care a {
+        @apply text-brand underline;
+    }
+
+    .prose-care img {
+        @apply h-auto max-w-full rounded-md;
+    }
 }
