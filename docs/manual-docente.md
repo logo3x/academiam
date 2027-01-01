@@ -4,6 +4,8 @@
 
 Abre el enlace que recibiste por correo y crea tu clave. Después ingresa por `/admin`. En tu perfil puedes activar la doble verificación; es recomendable.
 
+El escritorio muestra cuántos cursos tienes, cuántos estudiantes están activos y cuántos terminaron.
+
 ## Crear un curso
 
 1. En **Cursos**, elige **Crear curso**.

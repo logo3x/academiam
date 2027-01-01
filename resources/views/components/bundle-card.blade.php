@@ -1,12 +1,24 @@
 @props(['bundle'])
-<article class="card flex flex-col">
-    <h3 class="font-semibold"><a href="{{ route('bundles.show', $bundle) }}" class="hover:text-brand hover:underline">{{ $bundle->title }}</a></h3>
-    <p class="mt-2 text-sm text-slate-care">{{ $bundle->courses->count() }} cursos, una constancia por cada uno</p>
-    @if ($bundle->ends_at)
-        <p class="mt-1 text-sm text-slate-care">Disponible hasta el {{ $bundle->ends_at->translatedFormat('j \d\e F \d\e Y') }}</p>
-    @endif
-    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-        <p class="text-lg font-bold">{{ App\Support\Money::format($bundle->price) }}</p>
+@php($savings = $bundle->courses->sum('price') - $bundle->price)
+<article class="flex flex-wrap items-center justify-between gap-6 rounded-lg border border-line bg-white p-5 sm:p-6">
+    <div class="min-w-0 flex-1 basis-80">
+        <h3 class="text-lg font-semibold"><a href="{{ route('bundles.show', $bundle) }}" class="hover:text-brand hover:underline">{{ $bundle->title }}</a></h3>
+        <ul class="mt-2 space-y-1 text-sm">
+            @foreach ($bundle->courses as $course)
+                <li class="flex gap-2"><x-heroicon-m-check class="mt-0.5 size-4 shrink-0 text-approved" aria-hidden="true" />{{ $course->title }} ({{ $course->hours }} horas)</li>
+            @endforeach
+        </ul>
+        @if ($bundle->ends_at)
+            <p class="mt-2 text-sm text-slate-care">Disponible hasta el {{ $bundle->ends_at->translatedFormat('j \d\e F \d\e Y') }}</p>
+        @endif
+    </div>
+    <div class="flex flex-wrap items-center gap-5">
+        <div>
+            <p class="text-2xl font-bold">{{ App\Support\Money::format($bundle->price) }}</p>
+            @if ($savings > 0)
+                <p class="text-sm font-semibold text-approved">Ahorras {{ App\Support\Money::format($savings) }}</p>
+            @endif
+        </div>
         <a href="{{ route('bundles.show', $bundle) }}" class="btn btn-primary" aria-label="Ver el paquete {{ $bundle->title }}">Ver paquete</a>
     </div>
 </article>

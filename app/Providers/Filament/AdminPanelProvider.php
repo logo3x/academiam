@@ -44,6 +44,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors(['primary' => self::BRAND_COLORS])
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->navigationGroups(['Academia', 'Ventas', 'Atención', 'Sitio web', 'Administración'])
+            ->sidebarCollapsibleOnDesktop()
             ->databaseTransactions()
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

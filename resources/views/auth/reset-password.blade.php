@@ -1,4 +1,4 @@
-<x-page :$title width="max-w-md">
+<x-page :$title width="max-w-md" :index="false">
     <form method="post" action="{{ $action }}" class="card space-y-5">
         @csrf
         <input type="hidden" name="token" value="{{ $token }}">

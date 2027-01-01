@@ -1,7 +1,7 @@
 @props(['name', 'label', 'options', 'value' => null, 'placeholder' => null, 'required' => true])
 <div {{ $attributes->only('class') }}>
     <label for="{{ $name }}" class="text-sm font-medium">{{ $label }}</label>
-    <select id="{{ $name }}" name="{{ $name }}" class="input" @required($required)>
+    <select id="{{ $name }}" name="{{ $name }}" class="input" @required($required) @error($name) aria-invalid="true" aria-describedby="{{ $name }}-error" @enderror>
         @if ($placeholder)
             <option value="">{{ $placeholder }}</option>
         @endif

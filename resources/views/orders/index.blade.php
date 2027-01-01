@@ -1,18 +1,17 @@
-<x-page title="Mis compras">
+<x-page title="Mis compras" :index="false">
     @if ($orders->isEmpty())
-        <p>Aún no tienes compras. <a class="text-brand underline" href="{{ route('courses.index') }}">Ver cursos</a>.</p>
+        <x-empty :href="route('courses.index')" action="Ver cursos">Aún no tienes compras.</x-empty>
     @else
         <ul class="divide-y divide-line border-y border-line">
             @foreach ($orders as $order)
-                <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+                <li class="relative flex flex-wrap items-center justify-between gap-3 px-2 py-4 transition-colors hover:bg-mist">
                     <div>
-                        <a class="font-semibold text-brand underline" href="{{ route('orders.show', $order) }}">Orden {{ $order->number }}</a>
-                        <p>{{ $order->description }}</p>
-                        <p class="text-sm text-slate-care">{{ $order->created_at->format('d/m/Y') }}</p>
+                        <a class="font-semibold after:absolute after:inset-0" href="{{ route('orders.show', $order) }}">{{ $order->description }}</a>
+                        <p class="text-sm text-slate-care">Orden {{ $order->number }}, {{ $order->created_at->format('d/m/Y') }}</p>
                     </div>
-                    <div class="text-right">
-                        <p class="font-semibold">{{ App\Support\Money::format($order->total) }}</p>
+                    <div class="flex items-center gap-4">
                         <x-badge :status="$order->status" />
+                        <p class="font-semibold">{{ App\Support\Money::format($order->total) }}</p>
                     </div>
                 </li>
             @endforeach

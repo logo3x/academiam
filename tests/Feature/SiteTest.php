@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\RequestType;
 use App\Models\Bundle;
+use App\Models\Consent;
 use App\Models\Course;
 use App\Models\CustomerRequest;
 use App\Models\Service;
@@ -12,7 +13,9 @@ use App\Notifications\RequestReceived;
 use App\Notifications\StaffAlert;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class SiteTest extends TestCase
@@ -46,6 +49,32 @@ class SiteTest extends TestCase
 
         $private = $this->actingAs(User::factory()->withConsent()->create())->get('/mi-cuenta')->assertOk();
         $this->assertStringContainsString('no-store', $private->headers->get('Cache-Control'));
+    }
+
+    public function test_errors_are_explained_in_spanish_without_the_database(): void
+    {
+        $this->get('/no-existe')->assertNotFound()->assertSee('No encontramos esta página');
+
+        DB::enableQueryLog();
+        $this->view('errors.5xx', ['exception' => new HttpException(503)])->assertSee('Tu avance está guardado');
+        $this->assertSame([], DB::getQueryLog());
+    }
+
+    public function test_the_visitor_address_comes_from_a_trusted_proxy_only(): void
+    {
+        $forwarded = ['HTTP_X_FORWARDED_FOR' => '203.0.113.9', 'REMOTE_ADDR' => '10.0.0.1'];
+        $this->post('/solicitudes', $this->contactForm(), $forwarded);
+        $this->assertSame('10.0.0.1', Consent::query()->latest('id')->value('ip_address'));
+
+        config(['trustedproxy.proxies' => '10.0.0.1']);
+        $this->post('/solicitudes', $this->contactForm(), $forwarded);
+        $this->assertSame('203.0.113.9', Consent::query()->latest('id')->value('ip_address'));
+    }
+
+    /** @return array<string, mixed> */
+    private function contactForm(): array
+    {
+        return ['type' => 'contact', 'name' => 'Ana', 'email' => 'ana@example.com', 'subject' => 'Hola', 'message' => 'Mensaje', 'accept_policy' => '1'];
     }
 
     public function test_catalog_filters_and_hides_drafts(): void

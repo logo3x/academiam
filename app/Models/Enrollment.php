@@ -129,6 +129,28 @@ class Enrollment extends Model
             && $lessonIds->diff($this->lessonCompletions->pluck('lesson_id'))->isEmpty();
     }
 
+    /** Primera lección pendiente. */
+    public function nextLesson(): ?Lesson
+    {
+        $completedIds = $this->lessonCompletions->pluck('lesson_id');
+
+        return $this->course->lessons->first(fn (Lesson $lesson): bool => ! $completedIds->contains($lesson->id));
+    }
+
+    /** Lo que sigue para el estudiante, en una frase. */
+    public function nextStep(): string
+    {
+        $lesson = $this->nextLesson();
+
+        return match (true) {
+            $this->validCertificate !== null => 'Terminaste. Tu constancia está lista.',
+            $this->course->lessons->isEmpty() => 'Este curso todavía no tiene lecciones.',
+            $lesson !== null => "Sigue: {$lesson->title}",
+            $this->course->exam !== null && ! $this->hasPassedExam() => 'Sigue: '.$this->course->exam->title,
+            default => 'Completaste el contenido.',
+        };
+    }
+
     public function hasPassedExam(): bool
     {
         return $this->examAttempts->contains('passed', true);

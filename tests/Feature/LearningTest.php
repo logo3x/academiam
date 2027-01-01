@@ -116,6 +116,23 @@ class LearningTest extends TestCase
         $this->assertSame(1, Certificate::query()->count());
     }
 
+    public function test_the_student_can_jump_between_questions_without_losing_answers(): void
+    {
+        $exam = Exam::factory()->for($this->course)->has(Question::factory()->count(3))->create();
+        $this->completeLessons();
+        $this->post(route('exam.start', $this->course));
+        $attempt = ExamAttempt::query()->sole();
+
+        $this->post(route('exam.answer', [$this->course, $attempt->id, 1]), ['options' => [0], 'go' => '3'])
+            ->assertRedirect(route('exam.question', [$this->course, $attempt->id, 3]));
+        $this->assertSame([0], $attempt->fresh()->answers[0]);
+        $this->get(route('exam.question', [$this->course, $attempt->id, 3]))->assertSee('Pregunta 1, respondida')->assertSee('Pregunta 2, sin responder');
+
+        $this->post(route('exam.answer', [$this->course, $attempt->id, 3]), ['go' => '99'])
+            ->assertRedirect(route('exam.question', [$this->course, $attempt->id, 3]));
+        $this->post(route('exam.answer', [$this->course, $attempt->id, 3]), ['go' => 'otro'])->assertSessionHasErrors('go');
+    }
+
     public function test_attempts_are_limited_and_a_partial_multiple_answer_is_wrong(): void
     {
         Exam::factory()->for($this->course)->withQuestions(2)->create(['max_attempts' => 1]);

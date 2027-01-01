@@ -8,6 +8,16 @@
 
 Si otro administrador o docente pierde su celular, entra a **Usuarios**, abre su cuenta y elige **Restablecer doble verificación**. Comprueba antes su identidad.
 
+## Escritorio
+
+El escritorio muestra lo que necesita tu atención:
+
+| Indicador | Qué hacer |
+|---|---|
+| Transferencias por verificar | Hay estudiantes esperando el acceso. Al elegirlo se abre la lista ya filtrada |
+| Solicitudes por responder | Se pone en rojo cuando alguna está fuera de plazo |
+| Correos sin enviar | Solo aparece si hay correos que fallaron. Avisa a quien administra el servidor |
+
 ## Antes de abrir la academia
 
 | Dónde | Qué completar |

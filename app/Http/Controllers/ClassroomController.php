@@ -30,8 +30,7 @@ class ClassroomController extends Controller
     public function course(Request $request, Course $course): RedirectResponse
     {
         $enrollment = Enrollment::findForClassroom($request->user(), $course);
-        $completedIds = $enrollment->lessonCompletions->pluck('lesson_id');
-        $nextLesson = $enrollment->course->lessons->first(fn (Lesson $lesson): bool => ! $completedIds->contains($lesson->id));
+        $nextLesson = $enrollment->nextLesson();
 
         if ($nextLesson) {
             return redirect()->route('classroom.lesson', [$course, $nextLesson]);

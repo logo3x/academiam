@@ -1,10 +1,22 @@
 @php
     use App\Enums\{OrderStatus, PaymentMethod};
     use App\Support\Money;
-    $awaitsReceipt = $order->payment_method === PaymentMethod::Transfer && ($order->canBePaid() || $order->status === OrderStatus::UnderReview);
+    $awaitsReceipt = $order->acceptsReceipt();
+    $steps = $order->payment_method === PaymentMethod::Transfer
+        ? ['Orden creada', 'Soporte enviado', 'Pago verificado', 'Acceso activo']
+        : ['Orden creada', 'Pago confirmado', 'Acceso activo'];
+    $currentStep = match ($order->status) {
+        OrderStatus::Pending, OrderStatus::Rejected => 1,
+        OrderStatus::UnderReview => 2,
+        OrderStatus::Paid => count($steps),
+        default => null,
+    };
 @endphp
-<x-page :title="'Orden '.$order->number" width="max-w-3xl">
+<x-page :title="'Orden '.$order->number" width="max-w-3xl" :index="false">
     <div class="space-y-6">
+        @if ($currentStep !== null)
+            <x-steps :$steps :current="$currentStep" />
+        @endif
         <div class="card">
             <x-badge :status="$order->status" />
             <dl class="mt-4 grid gap-4 sm:grid-cols-2">

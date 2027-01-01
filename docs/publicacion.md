@@ -44,6 +44,8 @@ Pensada para hosting compartido con cPanel. En un VPS los pasos son los mismos.
 
    `db:seed` carga los textos provisionales. No uses `DemoSeeder` en producción: el sistema lo impide.
 
+Si el sitio queda detrás de un proxy o CDN, por ejemplo Cloudflare, escribe sus direcciones en `TRUSTED_PROXIES`. Sin eso, todos los visitantes comparten la misma IP y los límites de intentos los bloquean en grupo.
+
 ## Tarea cron
 
 Es indispensable: envía correos, consulta pagos, cierra evaluaciones y hace la copia diaria.
@@ -64,6 +66,19 @@ Mientras falten las llaves, el sitio ofrece solo transferencia.
 ## Correo
 
 Usa un SMTP autenticado y configura SPF, DKIM y DMARC en el dominio. Comprueba que lleguen los correos de cuenta, compra y constancia.
+
+## Seguridad
+
+- El sitio envía una política de seguridad de contenido que solo permite código propio. Para agregar un servicio externo, como analítica o un chat, hay que autorizarlo en `app/Http/Middleware/SecurityHeaders.php`.
+- Los pagos se confirman consultando a Wompi. El servidor necesita salida HTTPS hacia `production.wompi.co`.
+- Si el escritorio muestra **Correos sin enviar**, revisa el SMTP y reintenta:
+
+  ```bash
+  php artisan queue:failed
+  php artisan queue:retry all
+  ```
+
+- Revisa las dependencias cada cierto tiempo con `composer audit`.
 
 ## Copias de seguridad
 
@@ -97,6 +112,7 @@ Sube de nuevo `public/build` si cambió el diseño.
 
 - [ ] El sitio abre con HTTPS y `APP_DEBUG=false`.
 - [ ] `https://tu-dominio/.env` responde 404 o 403.
+- [ ] `https://tu-dominio/storage/logs/laravel.log` responde 404 o 403.
 - [ ] Compra de prueba con tarjeta y PSE, y acceso activado.
 - [ ] Transferencia con soporte, aprobación y correo.
 - [ ] Curso terminado, constancia descargada y QR leído desde un celular.

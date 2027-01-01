@@ -1,4 +1,4 @@
-<x-page title="Mi cuenta" width="max-w-2xl">
+<x-page title="Mi cuenta" width="max-w-2xl" :index="false">
     <form method="post" action="{{ route('account.update') }}" class="card grid gap-5 sm:grid-cols-2">
         @csrf
         @method('put')

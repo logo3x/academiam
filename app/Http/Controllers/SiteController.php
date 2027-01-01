@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Bundle;
+use App\Models\Category;
 use App\Models\Course;
 use App\Models\Faq;
 use App\Models\Page;
 use App\Models\Service;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\View;
 
 class SiteController extends Controller
@@ -16,6 +18,7 @@ class SiteController extends Controller
         return view('site.home', [
             'courses' => Course::query()->published()->with('category')->latest()->limit(6)->get(),
             'bundles' => Bundle::query()->current()->with('courses')->latest()->limit(3)->get()->filter->isAvailable(),
+            'categories' => Category::query()->whereHas('courses', fn (Builder $query) => $query->published())->orderBy('position')->limit(6)->get(),
             'services' => Service::query()->visible()->get(),
             'faqs' => Faq::query()->visible()->limit(4)->get(),
         ]);

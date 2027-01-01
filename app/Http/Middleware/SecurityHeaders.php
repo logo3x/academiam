@@ -42,12 +42,16 @@ class SecurityHeaders
     }
 
     /**
-     * El sitio no usa código incrustado. El panel sí lo necesita, porque Livewire y Alpine evalúan
+     * El sitio no usa código incrustado, salvo el de Laravel Boost en desarrollo. El panel sí lo necesita, porque Livewire y Alpine evalúan
      * expresiones. Los formularios pueden terminar en Wompi, que recibe la redirección del pago.
      */
     private function contentSecurityPolicy(Request $request): string
     {
-        $scripts = $request->is('admin', 'admin/*') ? "'self' 'unsafe-inline' 'unsafe-eval'" : "'self'";
+        $scripts = match (true) {
+            $request->is('admin', 'admin/*') => "'self' 'unsafe-inline' 'unsafe-eval'",
+            $this->boostLogsBrowserErrors() => "'self' 'unsafe-inline'",
+            default => "'self'",
+        };
         $checkout = parse_url((string) config('services.wompi.checkout_url'), PHP_URL_HOST);
 
         return implode('; ', [
@@ -64,5 +68,11 @@ class SecurityHeaders
             "base-uri 'self'",
             "object-src 'none'",
         ]);
+    }
+
+    /** En desarrollo, Laravel Boost incrusta un script que registra los errores del navegador. */
+    private function boostLogsBrowserErrors(): bool
+    {
+        return app()->isLocal() && config('boost.enabled', true) && config('boost.browser_logs_watcher', true);
     }
 }

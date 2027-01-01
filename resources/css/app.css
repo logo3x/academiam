@@ -17,11 +17,31 @@
     --color-mist: #f5f7fa;
     --color-sky-care: #e9f0f8;
     --color-line: #d5deea;
+    --color-approved: #0b6b4f;
+    --color-approved-soft: #e3f4ee;
 }
 
 @layer base {
+    html {
+        @apply scroll-pt-20 motion-safe:scroll-smooth;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply leading-tight text-balance;
+    }
+
+    summary {
+        @apply cursor-pointer list-none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
     body {
-        @apply bg-white text-[15px] leading-relaxed text-navy antialiased;
+        @apply bg-white text-base leading-relaxed text-navy antialiased;
     }
 
     :focus-visible {
@@ -35,7 +55,28 @@
 
 @layer components {
     .btn {
-        @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2 text-sm font-semibold transition-colors;
+        @apply inline-flex min-h-11 items-center justify-center rounded-md gap-2 px-5 py-2 text-center text-sm font-semibold transition-colors;
+    }
+
+    .btn[aria-disabled='true'],
+    .btn:disabled {
+        @apply cursor-progress opacity-60;
+    }
+
+    .btn-light {
+        @apply bg-white text-navy hover:bg-sky-care;
+    }
+
+    .link {
+        @apply text-brand underline underline-offset-4 hover:text-brand-dark;
+    }
+
+    .choice {
+        @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-slate-400 bg-white px-4 py-3 transition-colors hover:border-brand has-checked:border-brand has-checked:bg-sky-care has-checked:ring-1 has-checked:ring-brand;
+    }
+
+    .notice {
+        @apply rounded-md bg-sky-care p-4;
     }
 
     .btn-primary {
@@ -51,11 +92,15 @@
     }
 
     .input {
-        @apply mt-1 block min-h-11 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-navy focus:border-brand;
+        @apply mt-1 block min-h-11 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-navy transition-colors hover:border-slate-care focus:border-brand aria-invalid:border-red-700 aria-invalid:bg-red-50;
+    }
+
+    .input[type='file'] {
+        @apply p-1.5 text-sm file:mr-3 file:min-h-9 file:rounded file:border-0 file:bg-sky-care file:px-4 file:font-semibold file:text-navy;
     }
 
     .prose-care {
-        @apply space-y-4;
+        @apply max-w-[68ch] space-y-4;
     }
 
     .prose-care :where(h2, h3) {

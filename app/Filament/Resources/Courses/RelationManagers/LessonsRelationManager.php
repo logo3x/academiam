@@ -54,14 +54,14 @@ class LessonsRelationManager extends RelationManager
             ->defaultSort('position')
             ->reorderable('position')
             ->headerActions([
-                CreateAction::make()->mutateDataUsing(fn (array $data): array => [
+                CreateAction::make()->modalHeading('Crear lección')->mutateDataUsing(fn (array $data): array => [
                     ...$data,
                     'position' => $this->getOwnerRecord()->lessons()->max('position') + 1,
                 ]),
             ])
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make()->modalDescription('También se borra el avance de los estudiantes en esta lección.'),
+                EditAction::make()->modalHeading('Editar lección'),
+                DeleteAction::make()->modalHeading('Borrar lección')->modalDescription('También se borra el avance de los estudiantes en esta lección.'),
             ]);
     }
 }

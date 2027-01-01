@@ -52,6 +52,8 @@ class ExamController extends Controller
 
         abort_unless(isset($examAttempt->questions[$question - 1]), 404);
 
+        $answered = collect($examAttempt->questions)->map(fn (array $item, int $index): bool => ! empty($examAttempt->answers[$index]));
+
         return view('exam.question', [
             'enrollment' => $enrollment,
             'course' => $course,
@@ -60,7 +62,8 @@ class ExamController extends Controller
             'total' => count($examAttempt->questions),
             'question' => $examAttempt->questions[$question - 1],
             'selected' => $examAttempt->answers[$question - 1] ?? [],
-            'pending' => collect($examAttempt->questions)->keys()->filter(fn (int $index): bool => empty($examAttempt->answers[$index]))->count(),
+            'answered' => $answered,
+            'pendingOthers' => $answered->except($question - 1)->reject(fn (bool $isAnswered): bool => $isAnswered)->count(),
         ]);
     }
 
@@ -72,7 +75,7 @@ class ExamController extends Controller
         $data = $request->validate([
             'options' => ['nullable', 'array'],
             'options.*' => ['integer', 'min:0'],
-            'go' => ['required', 'in:previous,next,finish'],
+            'go' => ['required', 'regex:/^(previous|next|finish|[1-9]\d{0,3})$/'],
         ]);
 
         $this->exams->saveAnswer($examAttempt, $question - 1, array_map(intval(...), $data['options'] ?? []));
@@ -85,7 +88,11 @@ class ExamController extends Controller
             return $closed;
         }
 
-        $target = $question + ($data['go'] === 'previous' ? -1 : 1);
+        $target = match ($data['go']) {
+            'previous' => $question - 1,
+            'next' => $question + 1,
+            default => (int) $data['go'],
+        };
 
         return redirect()->route('exam.question', [$course, $examAttempt->id, max(1, min(count($examAttempt->questions), $target))]);
     }

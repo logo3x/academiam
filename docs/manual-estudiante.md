@@ -24,6 +24,8 @@ En **Mis cursos** elige **Continuar**. Al terminar cada lección, selecciona **M
 - Se habilita al ver todas las lecciones.
 - El tiempo no se detiene si cierras la página. Al terminar, se califica lo que guardaste.
 - Tus respuestas se guardan al pasar de pregunta.
+- La lista numerada muestra en azul las preguntas respondidas. Puedes saltar a cualquiera y cambiar la respuesta.
+- Al terminar, el sistema te avisa si dejaste preguntas sin responder.
 - Si no apruebas, puedes repetir mientras tengas intentos.
 
 ## Constancia

@@ -23,7 +23,7 @@
             <x-error name="message" />
         </div>
         <div class="sm:col-span-2">
-            <x-accept name="accept_policy">Autorizo el uso de mis datos para atender esta solicitud, según la <a class="text-brand underline" href="{{ route('pages.show', 'privacidad') }}" target="_blank">política de tratamiento de datos</a>.</x-accept>
+            <x-accept name="accept_policy">Autorizo el uso de mis datos para atender esta solicitud, según la <a class="link" href="{{ route('pages.show', 'privacidad') }}" target="_blank">política de tratamiento de datos</a>.</x-accept>
         </div>
         <button class="btn btn-primary sm:col-span-2">Enviar solicitud</button>
     </form>

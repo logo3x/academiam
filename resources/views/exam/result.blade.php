@@ -2,8 +2,13 @@
 <x-classroom :$enrollment :title="'Resultado del intento '.$attempt->number">
     <div class="space-y-6">
         <div class="card">
-            <p class="text-4xl font-bold">{{ $attempt->score }} %</p>
-            <p class="mt-2">{{ $attempt->passed ? 'Aprobaste la evaluación.' : "No alcanzaste la nota mínima de {$attempt->passing_score} %." }}</p>
+            <p @class(['text-xl font-semibold', 'text-approved' => $attempt->passed])>{{ $attempt->passed ? 'Aprobaste la evaluación' : 'No alcanzaste la nota mínima' }}</p>
+            <p class="mt-2 text-6xl font-bold">{{ $attempt->score }} %</p>
+            <div class="relative mt-5 h-3 rounded-full bg-line" aria-hidden="true">
+                <div class="h-3 rounded-full {{ $attempt->passed ? 'bg-approved' : 'bg-slate-care' }}" style="width: {{ $attempt->score }}%"></div>
+                <div class="absolute -inset-y-1.5 w-0.5 bg-navy" style="left: {{ $attempt->passing_score }}%"></div>
+            </div>
+            <p class="mt-3 text-sm text-slate-care">Nota mínima: {{ $attempt->passing_score }} %</p>
             <div class="mt-5 flex flex-wrap gap-3">
                 @if ($enrollment->validCertificate)
                     <a class="btn btn-primary" href="{{ route('certificates.download', $enrollment->validCertificate) }}">Descargar constancia</a>
@@ -23,7 +28,7 @@
                         @php($isCorrect = $exams->isCorrect($question, $attempt->answers[$index] ?? []))
                         <li class="py-4">
                             <p class="font-medium">{{ $question['statement'] }}</p>
-                            <p class="mt-1 text-sm {{ $isCorrect ? 'text-green-800' : 'text-red-700' }}">{{ $isCorrect ? 'Correcta' : 'Incorrecta' }}</p>
+                            <p class="mt-1 text-sm font-semibold {{ $isCorrect ? 'text-approved' : 'text-red-700' }}">{{ $isCorrect ? 'Correcta' : 'Incorrecta' }}</p>
                             @unless ($isCorrect)
                                 <p class="text-sm">Respuesta: {{ collect($question['options'])->where('is_correct', true)->pluck('text')->implode('; ') }}</p>
                             @endunless

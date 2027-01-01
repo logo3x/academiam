@@ -50,6 +50,7 @@ class CatalogController extends Controller
             'bundles' => Bundle::query()->current()->with('courses')->get()->filter->isAvailable(),
             'search' => $search,
             'activeCategory' => $category,
+            'hasFilters' => $search !== '' || $category !== '' || $duration !== null,
         ]);
     }
 

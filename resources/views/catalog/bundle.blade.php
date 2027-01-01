@@ -13,7 +13,7 @@
     <h2 class="mt-8 text-xl font-semibold">Cursos incluidos</h2>
     <ul class="mt-3 divide-y divide-line border-y border-line">
         @foreach ($bundle->courses as $course)
-            <li class="flex justify-between gap-4 py-3"><a class="text-brand underline" href="{{ route('courses.show', $course) }}">{{ $course->title }}</a><span class="shrink-0">{{ $course->hours }} horas</span></li>
+            <li class="flex justify-between gap-4 py-3"><a class="link" href="{{ route('courses.show', $course) }}">{{ $course->title }}</a><span class="shrink-0">{{ $course->hours }} horas</span></li>
         @endforeach
     </ul>
     <p class="mt-4 text-sm text-slate-care">Recibes una constancia por cada curso. Educación informal: no conduce a título.</p>

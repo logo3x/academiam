@@ -84,12 +84,12 @@ class QuestionsRelationManager extends RelationManager
                 TextColumn::make('type')->label('Tipo')->badge(),
             ])
             ->headerActions([
-                CreateAction::make()->mutateDataUsing(fn (array $data): array => [
+                CreateAction::make()->modalHeading('Crear pregunta')->mutateDataUsing(fn (array $data): array => [
                     ...$data,
                     'exam_id' => $this->getOwnerRecord()->exam->id,
                 ]),
             ])
-            ->recordActions([EditAction::make(), DeleteAction::make()]);
+            ->recordActions([EditAction::make()->modalHeading('Editar pregunta'), DeleteAction::make()->modalHeading('Borrar pregunta')]);
     }
 
     private static function isTrueFalse(mixed $type): bool

@@ -6,6 +6,7 @@ use App\Enums\CertificateStatus;
 use App\Enums\OrderStatus;
 use App\Enums\RequestStatus;
 use App\Filament\Resources\CustomerRequests\CustomerRequestResource;
+use App\Filament\Resources\Orders\OrderResource;
 use App\Models\Certificate;
 use App\Models\CustomerRequest;
 use App\Models\Enrollment;
@@ -23,6 +24,11 @@ class AcademyStats extends StatsOverviewWidget
         return auth()->user()?->isAdmin() === true;
     }
 
+    protected function getColumns(): int|array
+    {
+        return ['default' => 1, 'sm' => 2, 'xl' => 3];
+    }
+
     protected function getStats(): array
     {
         $monthStart = now()->startOfMonth();
@@ -31,7 +37,13 @@ class AcademyStats extends StatsOverviewWidget
 
         $failedJobs = app('queue.failer')->count();
 
+        $toVerify = Order::query()->where('status', OrderStatus::UnderReview)->count();
+
         return array_filter([
+            Stat::make('Transferencias por verificar', $toVerify)
+                ->description($toVerify ? 'Hay estudiantes esperando el acceso' : 'Estás al día')
+                ->color($toVerify ? 'warning' : 'gray')
+                ->url(OrderResource::getUrl('index', ['filters' => ['status' => ['values' => [OrderStatus::UnderReview->value]]]])),
             Stat::make('Ventas del mes', Money::format((int) Order::query()->where('status', OrderStatus::Paid)->where('paid_at', '>=', $monthStart)->sum('total'))),
             Stat::make('Matrículas nuevas', Enrollment::query()->where('created_at', '>=', $monthStart)->count()),
             Stat::make('Constancias emitidas', Certificate::query()->where('status', CertificateStatus::Valid)->where('issued_at', '>=', $monthStart)->count()),
