@@ -1,5 +1,5 @@
 <x-page title="Cupos para empresas" intro="Inscribe a tu equipo con una sola compra.">
-    <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-children>
         @foreach ([
             'Elige el curso' => 'Selecciona "Para mi empresa" al comprar.',
             'Paga los cupos' => 'Indica la cantidad y paga en línea o por transferencia.',

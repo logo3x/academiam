@@ -85,8 +85,8 @@ class EnrollmentResource extends AcademyResource
                         Select::make('course_id')->label('Curso')->required()->searchable()->options(fn (): array => Course::query()->published()->pluck('title', 'id')->all()),
                     ])
                     ->action(fn (Action $action, array $data, EnrollmentService $enrollments) => Domain::run($action, 'Estudiante matriculado', function () use ($data, $enrollments): void {
-                        $student = User::query()->findOrFail($data['user_id']);
-                        $course = Course::query()->findOrFail($data['course_id']);
+                        $student = User::query()->whereKey($data['user_id'])->firstOrFail();
+                        $course = Course::query()->whereKey($data['course_id'])->firstOrFail();
 
                         if (! $enrollments->enroll($student, $course)) {
                             throw ValidationException::withMessages(['user_id' => 'El estudiante ya tiene acceso a este curso.']);
@@ -99,13 +99,13 @@ class EnrollmentResource extends AcademyResource
                     'Correo' => fn (Enrollment $enrollment): string => $enrollment->user->email,
                     'Documento' => fn (Enrollment $enrollment): string => $enrollment->user->documentLabel() ?? '',
                     'Curso' => fn (Enrollment $enrollment): string => $enrollment->course->title,
-                    'Empresa' => fn (Enrollment $enrollment): string => $enrollment->seatPack?->company_name ?? '',
+                    'Empresa' => fn (Enrollment $enrollment): string => $enrollment->seatPack->company_name ?? '',
                     'Matrícula' => fn (Enrollment $enrollment): string => $enrollment->created_at->format('Y-m-d'),
                     'Estado' => fn (Enrollment $enrollment): string => $enrollment->status->getLabel(),
                     'Avance (%)' => fn (Enrollment $enrollment): int => $enrollment->progress(),
                     'Mejor nota' => fn (Enrollment $enrollment): ?int => $enrollment->examAttempts->max('score'),
                     'Terminó' => fn (Enrollment $enrollment): string => $enrollment->completed_at?->format('Y-m-d') ?? '',
-                    'Folio' => fn (Enrollment $enrollment): string => $enrollment->validCertificate?->folio ?? '',
+                    'Folio' => fn (Enrollment $enrollment): string => $enrollment->validCertificate->folio ?? '',
                 ]),
             ])
             ->recordActions([

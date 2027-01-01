@@ -121,7 +121,12 @@ class Order extends Model
     /** @return Attribute<string, never> */
     protected function number(): Attribute
     {
-        return Attribute::get(fn (): string => (string) (1000 + $this->id));
+        return Attribute::get(fn (): string => $this->displayNumber());
+    }
+
+    private function displayNumber(): string
+    {
+        return (string) (1000 + $this->id);
     }
 
     public function isCompanyPurchase(): bool

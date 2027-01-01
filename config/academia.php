@@ -24,6 +24,16 @@ return [
         'personal_data' => 10,
     ],
 
+    /*
+
+     * Rechaza claves que aparecen en filtraciones públicas. Consulta api.pwnedpasswords.com
+
+     * enviando solo los primeros cinco caracteres del hash; si no responde, la clave se acepta.
+
+     */
+
+    'reject_leaked_passwords' => (bool) env('REJECT_LEAKED_PASSWORDS', env('APP_ENV') === 'production'),
+
     'certificate_prefix' => env('CERTIFICATE_PREFIX', 'CMX'),
 
     'max_seats_per_order' => 500,

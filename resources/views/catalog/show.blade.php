@@ -7,17 +7,17 @@
     <div class="bg-navy text-white">
         <div class="mx-auto max-w-6xl px-4 py-10 lg:py-14">
             <div class="lg:max-w-[calc(100%-24rem)]">
-                <p class="text-sm"><a class="underline underline-offset-4" href="{{ route('courses.index') }}">Cursos</a> / <a class="underline underline-offset-4" href="{{ route('courses.index', ['categoria' => $course->category->slug]) }}">{{ $course->category->name }}</a></p>
-                <h1 class="mt-4 text-3xl font-bold sm:text-4xl">{{ $course->title }}</h1>
-                <p class="mt-4 text-lg text-white/85">{{ $course->summary }}</p>
-                <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+                <p class="enter text-sm"><a class="underline underline-offset-4" href="{{ route('courses.index') }}">Cursos</a> / <a class="underline underline-offset-4" href="{{ route('courses.index', ['categoria' => $course->category->slug]) }}">{{ $course->category->name }}</a></p>
+                <h1 class="enter mt-4 text-3xl font-bold sm:text-4xl" style="--i: 1">{{ $course->title }}</h1>
+                <p class="enter mt-4 text-lg text-white/85" style="--i: 2">{{ $course->summary }}</p>
+                <dl class="enter mt-8 flex flex-wrap gap-x-10 gap-y-4" style="--i: 3">
                     @foreach (array_filter([
-                        'Intensidad' => "{$course->hours} horas",
-                        'Lecciones' => $course->lessons->count(),
-                        'Nota mínima' => $course->exam ? "{$course->exam->passing_score} %" : null,
-                        'Modalidad' => 'Virtual',
-                    ]) as $label => $value)
-                        <div><dt class="text-sm text-white/75">{{ $label }}</dt><dd class="text-xl font-semibold">{{ $value }}</dd></div>
+                        'Intensidad' => [$course->hours, 'horas'],
+                        'Lecciones' => [$course->lessons->count(), ''],
+                        'Nota mínima' => $course->exam ? [$course->exam->passing_score, '%'] : null,
+                        'Modalidad' => [null, 'Virtual'],
+                    ]) as $label => [$number, $unit])
+                        <div><dt class="text-sm text-white/75">{{ $label }}</dt><dd class="text-xl font-semibold tabular-nums">@if ($number !== null)<span data-count>{{ $number }}</span> @endif{{ $unit }}</dd></div>
                     @endforeach
                 </dl>
             </div>
@@ -26,7 +26,7 @@
 
     <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1fr_21rem]">
         <aside class="-mt-4 lg:order-last lg:-mt-52">
-            <div class="card space-y-4 shadow-lg lg:sticky lg:top-24">
+            <div class="enter card space-y-4 shadow-lg lg:sticky lg:top-24" style="--i: 3">
                 @if ($course->cover_path)
                     <img src="{{ Storage::disk('public')->url($course->cover_path) }}" alt="" class="w-full rounded-md">
                 @endif

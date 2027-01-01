@@ -78,7 +78,8 @@ Usa un SMTP autenticado y configura SPF, DKIM y DMARC en el dominio. Comprueba q
   php artisan queue:retry all
   ```
 
-- Revisa las dependencias cada cierto tiempo con `composer audit`.
+- En producción se rechazan las claves que aparecen en filtraciones públicas. El servidor consulta `api.pwnedpasswords.com` y solo envía los primeros cinco caracteres del hash. Si el servidor no tiene salida a internet, define `REJECT_LEAKED_PASSWORDS=false`.
+- Antes de publicar cambios ejecuta `composer verify`. Revisa el formato, hace el análisis estático, corre las pruebas y busca vulnerabilidades en las dependencias.
 
 ## Copias de seguridad
 

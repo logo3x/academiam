@@ -1,6 +1,6 @@
 @props(['bundle'])
 @php($savings = $bundle->courses->sum('price') - $bundle->price)
-<article class="flex flex-wrap items-center justify-between gap-6 rounded-lg border border-line bg-white p-5 sm:p-6">
+<article class="flex flex-wrap items-center justify-between gap-6 rounded-lg border border-line bg-white p-5 lift sm:p-6">
     <div class="min-w-0 flex-1 basis-80">
         <h3 class="text-lg font-semibold"><a href="{{ route('bundles.show', $bundle) }}" class="hover:text-brand hover:underline">{{ $bundle->title }}</a></h3>
         <ul class="mt-2 space-y-1 text-sm">

@@ -158,7 +158,7 @@ class Enrollment extends Model
 
     public function allowedAttempts(): int
     {
-        return ($this->course->exam?->max_attempts ?? 0) + $this->extra_attempts;
+        return ($this->course->exam->max_attempts ?? 0) + $this->extra_attempts;
     }
 
     public function remainingAttempts(): int

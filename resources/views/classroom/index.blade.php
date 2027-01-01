@@ -2,7 +2,7 @@
     @if ($enrollments->isEmpty())
         <x-empty :href="route('courses.index')" action="Ver cursos">Aún no tienes cursos activos.</x-empty>
     @else
-        <div class="grid gap-6 md:grid-cols-2">
+        <div class="grid gap-6 md:grid-cols-2" data-reveal-children>
             @foreach ($enrollments as $enrollment)
                 <article class="card flex flex-col gap-4">
                     <div>

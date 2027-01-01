@@ -1,3 +1,5 @@
+import { flash } from './motion';
+
 /* Los eventos se delegan en el documento porque la página de pago reemplaza parte de su contenido. */
 const closest = (event, selector) => (event.target instanceof Element ? event.target.closest(selector) : null);
 
@@ -98,6 +100,7 @@ document.addEventListener('submit', (event) => {
 
     /* Un doble clic no debe crear dos órdenes. El navegador ya tomó los datos cuando esto se ejecuta. */
     setTimeout(() => {
+        event.submitter?.setAttribute('data-loading', '');
         document.querySelectorAll('button').forEach((button) => {
             if (button.form === form) {
                 button.disabled = true;
@@ -109,6 +112,7 @@ document.addEventListener('submit', (event) => {
 window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
         document.querySelectorAll('button:disabled').forEach((button) => (button.disabled = false));
+        document.querySelectorAll('[data-loading]').forEach((button) => button.removeAttribute('data-loading'));
         document.querySelectorAll('form[data-confirmed]').forEach((form) => delete form.dataset.confirmed);
     }
 });
@@ -164,6 +168,7 @@ async function refreshRegion(form) {
             : `[name="${focused?.name}"][value="${focused?.value}"]`;
         region.querySelector(focusSelector)?.focus({ preventScroll: true });
         region.removeAttribute('aria-busy');
+        flash(region.querySelector('[data-live-summary]'));
         document.getElementById('live-status').textContent = region.querySelector('[data-live-summary]')?.dataset.liveSummary ?? '';
     } catch {
         window.location.assign(url);
@@ -184,7 +189,7 @@ if (timer) {
 
         if (left <= 60 && !timer.dataset.warned) {
             timer.dataset.warned = 'true';
-            timer.parentElement.classList.add('bg-red-100', 'text-red-900');
+            timer.parentElement.classList.add('bg-red-100', 'text-red-900', 'timer-urgent');
             status.textContent = 'Queda menos de un minuto.';
         }
 

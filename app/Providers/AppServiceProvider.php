@@ -5,13 +5,17 @@ namespace App\Providers;
 use App\Models;
 use App\Policies\AdminOnlyPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Validation\UncompromisedVerifier;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Validation\NotPwnedVerifier;
 use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,9 +39,12 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      */
+    /**
+     * La consulta de claves filtradas no debe dejar esperando a quien se registra si el servicio no responde.
+     */
     public function register(): void
     {
-        //
+        $this->app->singleton(UncompromisedVerifier::class, fn (Application $app): NotPwnedVerifier => new NotPwnedVerifier($app->make(HttpFactory::class), 4));
     }
 
     /**
@@ -51,7 +58,9 @@ class AppServiceProvider extends ServiceProvider
             Gate::policy($model, AdminOnlyPolicy::class);
         }
 
-        Password::defaults(fn (): Password => Password::min(10)->letters()->numbers());
+        Password::defaults(fn (): Password => config('academia.reject_leaked_passwords')
+            ? Password::min(10)->letters()->numbers()->uncompromised()
+            : Password::min(10)->letters()->numbers());
 
         if ($this->app->isProduction()) {
             URL::forceScheme('https');

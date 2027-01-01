@@ -9,10 +9,10 @@
 
     @if ($certificate)
         @php($isValid = $certificate->status === App\Enums\CertificateStatus::Valid)
-        <div class="mt-8 overflow-hidden rounded-lg border border-line">
+        <div class="enter mt-8 overflow-hidden rounded-lg border border-line">
             <div @class(['flex items-center gap-3 px-6 py-4', 'bg-approved text-white' => $isValid, 'bg-amber-100 text-amber-900' => ! $isValid])>
                 @if ($isValid)
-                    <x-heroicon-s-check-badge class="size-8 shrink-0" aria-hidden="true" />
+                    <x-heroicon-s-check-badge class="enter-pop size-8 shrink-0" style="--i: 3" aria-hidden="true" />
                 @else
                     <x-heroicon-s-exclamation-triangle class="size-8 shrink-0" aria-hidden="true" />
                 @endif

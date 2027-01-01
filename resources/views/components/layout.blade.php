@@ -9,7 +9,7 @@
         'courses.index' => ['courses.*', 'bundles.*'], 'classroom.index' => ['classroom.*', 'exam.*'], 'orders.index' => ['orders.*'],
         'certificates.index' => ['certificates.index'], 'companies' => ['companies'], 'services.index' => ['services.*'], 'certificates.search' => ['certificates.search', 'certificates.show'],
     ];
-    $navLink = 'border-b-2 py-2 transition-colors hover:text-brand';
+    $navLink = 'border-b-2 py-3 transition-colors duration-200 hover:border-brand/40 hover:text-brand md:py-2';
 @endphp
 <!DOCTYPE html>
 <html lang="es">
@@ -28,7 +28,7 @@
 <body class="flex min-h-screen flex-col">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-white focus:p-3">Ir al contenido</a>
 
-    <header class="sticky top-0 z-20 flex min-h-16 items-center border-b border-line bg-white">
+    <header data-header class="sticky top-0 z-20 flex min-h-16 items-center border-b border-line bg-white/95 backdrop-blur-sm">
         <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-1.5">
             <a href="{{ route('home') }}" class="flex items-center gap-3 font-semibold">
                 <img src="{{ asset('images/logo.png') }}" alt="{{ $companyName }}" width="48" height="49">
@@ -64,11 +64,11 @@
         @if (session('status') || $errors->has('order') || $errors->has('exam') || $errors->has('withdrawal'))
             <div class="mx-auto max-w-6xl space-y-3 px-4 pt-4">
                 @if (session('status'))
-                    <p role="status" class="rounded-md bg-approved-soft p-4 text-approved">{{ session('status') }}</p>
+                    <p role="status" class="enter-drop rounded-md bg-approved-soft p-4 text-approved">{{ session('status') }}</p>
                 @endif
                 @foreach (['order', 'exam', 'withdrawal'] as $key)
                     @error($key)
-                        <p role="alert" class="rounded-md bg-red-100 p-4 text-red-900">{{ $message }}</p>
+                        <p role="alert" class="enter-drop rounded-md bg-red-100 p-4 text-red-900">{{ $message }}</p>
                     @enderror
                 @endforeach
             </div>
@@ -90,7 +90,7 @@
     </dialog>
 
     <footer class="mt-16 bg-navy text-sm text-white">
-        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3" data-reveal-children>
             <div>
                 <p class="font-semibold">{{ $companyName }}</p>
                 <p>NIT {{ App\Models\Setting::read('company_tax_id') }}</p>
@@ -106,7 +106,7 @@
             ] as $column)
                 <ul>
                     @foreach ($column as [$url, $label])
-                        <li><a class="inline-block py-1.5 hover:underline" href="{{ $url }}">{{ $label }}</a></li>
+                        <li><a class="inline-block py-2.5 underline-offset-4 transition-colors hover:text-white hover:underline sm:py-1.5" href="{{ $url }}">{{ $label }}</a></li>
                     @endforeach
                 </ul>
             @endforeach

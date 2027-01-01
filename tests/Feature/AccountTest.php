@@ -9,6 +9,7 @@ use App\Notifications\AccountCreated;
 use App\Notifications\PasswordResetRequested;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\URL;
@@ -35,6 +36,29 @@ class AccountTest extends TestCase
         $this->assertTrue($user->hasAcceptedCurrentPolicy());
         $this->assertFalse($user->consents()->where('purpose', ConsentPurpose::Marketing)->exists());
         Notification::assertSentTo($user, AccountCreated::class);
+    }
+
+    public function test_passwords_found_in_data_leaks_are_rejected(): void
+    {
+        config(['academia.reject_leaked_passwords' => true]);
+        $hash = strtoupper(sha1(self::REGISTRATION['password']));
+        Http::preventStrayRequests();
+        Http::fake(['api.pwnedpasswords.com/range/'.substr($hash, 0, 5) => Http::response(substr($hash, 5).':12')]);
+
+        $this->post('/registro', self::REGISTRATION)->assertSessionHasErrors('password');
+
+        $this->assertSame(0, User::query()->count());
+    }
+
+    public function test_a_password_is_accepted_when_the_leak_service_fails(): void
+    {
+        Notification::fake();
+        config(['academia.reject_leaked_passwords' => true]);
+        Http::fake(['api.pwnedpasswords.com/*' => Http::failedConnection()]);
+
+        $this->post('/registro', self::REGISTRATION)->assertSessionHasNoErrors();
+
+        $this->assertSame(1, User::query()->count());
     }
 
     public function test_registration_requires_the_data_authorization(): void

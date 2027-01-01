@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Courses\RelationManagers;
 
 use App\Enums\QuestionType;
+use App\Models\Exam;
 use Closure;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -31,7 +32,7 @@ class QuestionsRelationManager extends RelationManager
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
-        return $ownerRecord->exam !== null;
+        return Exam::query()->whereBelongsTo($ownerRecord)->exists();
     }
 
     public function form(Schema $schema): Schema
@@ -86,7 +87,7 @@ class QuestionsRelationManager extends RelationManager
             ->headerActions([
                 CreateAction::make()->modalHeading('Crear pregunta')->mutateDataUsing(fn (array $data): array => [
                     ...$data,
-                    'exam_id' => $this->getOwnerRecord()->exam->id,
+                    'exam_id' => Exam::query()->whereBelongsTo($this->getOwnerRecord())->sole()->id,
                 ]),
             ])
             ->recordActions([EditAction::make()->modalHeading('Editar pregunta'), DeleteAction::make()->modalHeading('Borrar pregunta')]);

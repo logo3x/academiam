@@ -65,7 +65,7 @@ class CourseResource extends AcademyResource
                     TextInput::make('slug')->label('Dirección web')->required()->maxLength(255)->alphaDash()->unique(),
                     Select::make('category_id')->label('Categoría')->relationship('category', 'name')->required()->preload()->searchable(),
                     TextInput::make('hours')->label('Intensidad en horas')->integer()->minValue(1)->maxValue(2000)->required()->live(onBlur: true)
-                        ->helperText(fn (Get $get): ?string => (int) $get('hours') >= config('academia.informal_hours_limit')
+                        ->helperText(fn (Get $get): string => (int) $get('hours') >= config('academia.informal_hours_limit')
                             ? 'Atención: con 160 horas o más el curso deja de ser educación informal (Decreto 1075 de 2015). Consulta con el asesor legal antes de publicarlo.'
                             : 'La educación informal comprende cursos de menos de 160 horas.'),
                     TextInput::make('price')->label('Precio')->prefix('$')->integer()->minValue(0)->maxValue(100000000)

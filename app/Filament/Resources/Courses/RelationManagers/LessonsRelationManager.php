@@ -56,7 +56,7 @@ class LessonsRelationManager extends RelationManager
             ->headerActions([
                 CreateAction::make()->modalHeading('Crear lección')->mutateDataUsing(fn (array $data): array => [
                     ...$data,
-                    'position' => $this->getOwnerRecord()->lessons()->max('position') + 1,
+                    'position' => $this->getRelationship()->max('position') + 1,
                 ]),
             ])
             ->recordActions([

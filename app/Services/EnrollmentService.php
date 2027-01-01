@@ -34,7 +34,7 @@ class EnrollmentService
         $enrollment ??= new Enrollment(['user_id' => $student->id, 'course_id' => $course->id]);
 
         $enrollment->fill([
-            'order_id' => $order?->id ?? $seatPack?->order_id,
+            'order_id' => $order->id ?? $seatPack?->order_id,
             'seat_pack_id' => $seatPack?->id,
             'status' => EnrollmentStatus::Active,
             'extra_attempts' => $enrollment->exists ? $enrollment->examAttempts()->count() : 0,

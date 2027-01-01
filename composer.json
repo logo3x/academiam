@@ -2,8 +2,11 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "logo3x/academiam",
     "type": "project",
-    "description": "Academia de cursos m\u00e9dicos con certificado.",
-    "keywords": ["laravel", "framework"],
+    "description": "Academia de cursos médicos con certificado.",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
@@ -17,6 +20,7 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.16",
         "laravel-lang/common": "^20.6",
         "laravel/boost": "^2.11",
         "laravel/pail": "^1.2.5",
@@ -73,6 +77,13 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "verify": [
+            "@composer validate",
+            "vendor/bin/pint --test",
+            "vendor/bin/phpstan analyse --memory-limit=2G",
+            "@php artisan test",
+            "@composer audit"
         ]
     },
     "extra": {

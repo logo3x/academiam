@@ -11,10 +11,10 @@
 </head>
 <body class="flex min-h-screen items-center">
     <main class="mx-auto w-full max-w-xl px-4 py-12">
-        <img src="{{ asset('images/logo.png') }}" alt="CARE MEDIX" width="72" height="73">
-        <h1 class="mt-8 text-3xl font-bold">{{ $title }}</h1>
-        <p class="mt-3 text-lg text-slate-care">{{ $detail }}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <img src="{{ asset('images/logo.png') }}" alt="CARE MEDIX" width="72" height="73" class="enter-pop">
+        <h1 class="enter mt-8 text-3xl font-bold" style="--i: 1">{{ $title }}</h1>
+        <p class="enter mt-3 text-lg text-slate-care" style="--i: 2">{{ $detail }}</p>
+        <div class="enter mt-8 flex flex-wrap gap-3" style="--i: 3">
             <a href="{{ url('/') }}" class="btn btn-primary">Ir al inicio</a>
             <a href="{{ url('/cursos') }}" class="btn btn-secondary">Ver cursos</a>
         </div>

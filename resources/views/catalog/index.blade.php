@@ -46,7 +46,7 @@
         @if ($courses->isEmpty())
             <x-empty class="mt-4" :href="route('quote')" action="Solicitar un curso">No encontramos cursos con esa búsqueda. Cuéntanos qué necesitas.</x-empty>
         @else
-            <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-children>
                 @foreach ($courses as $course)
                     <x-course-card :$course heading="h2" />
                 @endforeach

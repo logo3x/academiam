@@ -17,7 +17,7 @@ class ExamController extends Controller
     public function show(Request $request, Course $course): View|RedirectResponse
     {
         $enrollment = Enrollment::findForClassroom($request->user(), $course);
-        abort_unless($enrollment->course->exam, 404);
+        abort_unless($enrollment->course->exam !== null, 404);
 
         $openAttempt = $enrollment->examAttempts->first(fn (ExamAttempt $attempt): bool => $attempt->isOpen());
 
@@ -63,7 +63,7 @@ class ExamController extends Controller
             'question' => $examAttempt->questions[$question - 1],
             'selected' => $examAttempt->answers[$question - 1] ?? [],
             'answered' => $answered,
-            'pendingOthers' => $answered->except($question - 1)->reject(fn (bool $isAnswered): bool => $isAnswered)->count(),
+            'pendingOthers' => $answered->except([$question - 1])->reject(fn (bool $isAnswered): bool => $isAnswered)->count(),
         ]);
     }
 
