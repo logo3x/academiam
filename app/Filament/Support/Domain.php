@@ -25,6 +25,8 @@ class Domain
             $action->halt();
         }
 
+        $action->getRecord()?->refresh();
+
         Notification::make()->success()->title($success)->body(is_string($result ?? null) ? $result : null)->send();
     }
 }

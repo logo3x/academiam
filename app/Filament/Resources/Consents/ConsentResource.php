@@ -4,10 +4,10 @@ namespace App\Filament\Resources\Consents;
 
 use App\Enums\ConsentPurpose;
 use App\Filament\Resources\Consents\Pages\ListConsents;
+use App\Filament\Support\AcademyResource;
 use App\Filament\Support\ExcelExport;
 use App\Models\Consent;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -15,7 +15,7 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ConsentResource extends Resource
+class ConsentResource extends AcademyResource
 {
     protected static ?string $model = Consent::class;
 

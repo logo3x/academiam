@@ -9,6 +9,7 @@ use App\Filament\Resources\Courses\Pages\EditCourse;
 use App\Filament\Resources\Courses\Pages\ListCourses;
 use App\Filament\Resources\Courses\RelationManagers\LessonsRelationManager;
 use App\Filament\Resources\Courses\RelationManagers\QuestionsRelationManager;
+use App\Filament\Support\AcademyResource;
 use App\Models\Course;
 use App\Support\Money;
 use BackedEnum;
@@ -18,7 +19,6 @@ use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -31,7 +31,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use UnitEnum;
 
-class CourseResource extends Resource
+class CourseResource extends AcademyResource
 {
     protected static ?string $model = Course::class;
 
@@ -76,7 +76,7 @@ class CourseResource extends Resource
                         ->relationship('teacher', 'name', fn (Builder $query) => $query->where('role', UserRole::Teacher))
                         ->searchable()->preload()->visible(fn (): bool => auth()->user()->isAdmin()),
                     Textarea::make('summary')->label('Resumen')->required()->maxLength(500)->columnSpanFull(),
-                    FileUpload::make('cover_path')->label('Imagen')->image()->disk('public')->visibility('public')->directory('covers')->maxSize(2048)->columnSpanFull(),
+                    FileUpload::make('cover_path')->label('Imagen')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->disk('public')->visibility('public')->directory('covers')->maxSize(2048)->columnSpanFull(),
                 ]),
                 Section::make('Ficha del curso')->columnSpanFull()->collapsible()->schema([
                     RichEditor::make('description')->label('Descripción')->toolbarButtons([['bold', 'italic', 'link'], ['h2', 'h3'], ['bulletList', 'orderedList'], ['undo', 'redo']])->columnSpanFull(),

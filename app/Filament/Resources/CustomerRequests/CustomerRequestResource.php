@@ -7,13 +7,13 @@ use App\Enums\RequestType;
 use App\Filament\Resources\CustomerRequests\Pages\ListCustomerRequests;
 use App\Filament\Resources\CustomerRequests\Pages\ViewCustomerRequest;
 use App\Filament\Resources\Orders\OrderResource;
+use App\Filament\Support\AcademyResource;
 use App\Filament\Support\ExcelExport;
 use App\Filament\Support\Filters;
 use App\Models\CustomerRequest;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -22,7 +22,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class CustomerRequestResource extends Resource
+class CustomerRequestResource extends AcademyResource
 {
     protected static ?string $model = CustomerRequest::class;
 

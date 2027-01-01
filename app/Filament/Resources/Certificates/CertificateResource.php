@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Certificates;
 
 use App\Enums\CertificateStatus;
 use App\Filament\Resources\Certificates\Pages\ListCertificates;
+use App\Filament\Support\AcademyResource;
 use App\Filament\Support\Domain;
 use App\Filament\Support\ExcelExport;
 use App\Filament\Support\Filters;
@@ -13,7 +14,6 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\Textarea;
-use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -21,7 +21,7 @@ use Filament\Tables\Table;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use UnitEnum;
 
-class CertificateResource extends Resource
+class CertificateResource extends AcademyResource
 {
     protected static ?string $model = Certificate::class;
 

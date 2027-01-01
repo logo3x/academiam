@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Coupons;
 
 use App\Enums\CouponType;
 use App\Filament\Resources\Coupons\Pages\ManageCoupons;
+use App\Filament\Support\AcademyResource;
 use App\Models\Coupon;
 use App\Support\Money;
 use BackedEnum;
@@ -13,7 +14,6 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Resources\Resource;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -23,7 +23,7 @@ use Filament\Tables\Table;
 use Illuminate\Support\Str;
 use UnitEnum;
 
-class CouponResource extends Resource
+class CouponResource extends AcademyResource
 {
     protected static ?string $model = Coupon::class;
 

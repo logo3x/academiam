@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Payments;
 use App\Enums\PaymentStatus;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Filament\Resources\Payments\Pages\ListPayments;
+use App\Filament\Support\AcademyResource;
 use App\Filament\Support\ExcelExport;
 use App\Filament\Support\Filters;
 use App\Models\Payment;
@@ -13,7 +14,6 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -24,7 +24,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
-class PaymentResource extends Resource
+class PaymentResource extends AcademyResource
 {
     protected static ?string $model = Payment::class;
 

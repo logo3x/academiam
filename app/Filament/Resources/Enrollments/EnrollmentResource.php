@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Enrollments;
 use App\Enums\EnrollmentStatus;
 use App\Enums\UserRole;
 use App\Filament\Resources\Enrollments\Pages\ListEnrollments;
+use App\Filament\Support\AcademyResource;
 use App\Filament\Support\Domain;
 use App\Filament\Support\ExcelExport;
 use App\Filament\Support\Filters;
@@ -18,7 +19,6 @@ use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
-use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\ValidationException;
 use UnitEnum;
 
-class EnrollmentResource extends Resource
+class EnrollmentResource extends AcademyResource
 {
     protected static ?string $model = Enrollment::class;
 

@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Filament\Resources\Enrollments\EnrollmentResource;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Filament\Resources\SeatPacks\Pages\ListSeatPacks;
+use App\Filament\Support\AcademyResource;
 use App\Filament\Support\Domain;
 use App\Models\SeatPack;
 use App\Services\SeatImporter;
@@ -14,7 +15,6 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
-use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use UnitEnum;
 
-class SeatPackResource extends Resource
+class SeatPackResource extends AcademyResource
 {
     protected static ?string $model = SeatPack::class;
 

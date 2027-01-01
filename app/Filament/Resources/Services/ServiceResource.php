@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Services;
 
 use App\Filament\Resources\Services\Pages\ManageServices;
+use App\Filament\Support\AcademyResource;
 use App\Models\Service;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -11,7 +12,6 @@ use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Resources\Resource;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -21,7 +21,7 @@ use Filament\Tables\Table;
 use Illuminate\Support\Str;
 use UnitEnum;
 
-class ServiceResource extends Resource
+class ServiceResource extends AcademyResource
 {
     protected static ?string $model = Service::class;
 

@@ -27,7 +27,7 @@
 
             <button type="button" class="btn btn-secondary md:hidden" data-menu-toggle aria-controls="menu" aria-expanded="false">Menú</button>
 
-            <nav id="menu" aria-label="Principal" class="hidden w-full flex-col gap-1 pt-3 text-sm md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:pt-0">
+            <nav id="menu" aria-label="Principal" class="hidden w-full flex-col gap-1 [&:not(.hidden)]:flex pt-3 text-sm md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:pt-0">
                 @foreach ($links as $label => $url)
                     <a href="{{ $url }}" class="py-2 hover:text-brand" @if (url()->current() === $url) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach

@@ -259,6 +259,17 @@ class PanelTest extends TestCase
         $importer->import($pack, $this->workbook([['Otra', 'otra@example.com', 'CC', '3', '']]));
     }
 
+    public function test_the_company_progress_link_filters_its_participants(): void
+    {
+        $pack = $this->paidSeatPack(1);
+        app(SeatImporter::class)->import($pack, $this->workbook([['Participante Empresa', 'p@example.com', 'CC', '1', '']]));
+        $other = Enrollment::factory()->create();
+
+        $this->get(EnrollmentResource::getUrl('index', ['filters' => ['seat_pack_id' => ['value' => $pack->id]]]))
+            ->assertSee('p@example.com')
+            ->assertDontSee($other->user->email);
+    }
+
     public function test_lists_are_exported_to_excel_without_running_formulas(): void
     {
         Order::factory()->create(['buyer_name' => '=1+1']);

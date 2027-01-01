@@ -56,7 +56,7 @@
                 <h2 class="text-lg font-semibold">{{ $order->status === OrderStatus::UnderReview ? 'Soporte en verificación' : 'Haz la transferencia y adjunta el soporte' }}</h2>
                 @if ($bankDetails = App\Models\Setting::read('bank_details'))
                     <p class="whitespace-pre-line rounded-md bg-sky-care p-4">{{ $bankDetails }}</p>
-                @else
+                @elseif ($order->status !== OrderStatus::UnderReview)
                     <p class="rounded-md bg-amber-100 p-4 text-amber-900">Escríbenos desde <a class="underline" href="{{ route('contact') }}">contacto</a> para recibir los datos de la cuenta.</p>
                 @endif
                 <x-field name="transfer_reference" label="Número de comprobante" :value="$order->transfer_reference" />

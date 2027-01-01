@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Bundles;
 
 use App\Filament\Resources\Bundles\Pages\ManageBundles;
+use App\Filament\Support\AcademyResource;
 use App\Models\Bundle;
 use App\Models\Order;
 use App\Support\Money;
@@ -14,7 +15,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Resources\Resource;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use UnitEnum;
 
-class BundleResource extends Resource
+class BundleResource extends AcademyResource
 {
     protected static ?string $model = Bundle::class;
 

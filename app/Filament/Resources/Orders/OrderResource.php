@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Filament\Resources\Orders\Pages\ListOrders;
 use App\Filament\Resources\Orders\Pages\ViewOrder;
+use App\Filament\Support\AcademyResource;
 use App\Filament\Support\ExcelExport;
 use App\Filament\Support\Filters;
 use App\Models\Order;
@@ -13,7 +14,6 @@ use App\Support\Money;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -23,7 +23,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
-class OrderResource extends Resource
+class OrderResource extends AcademyResource
 {
     protected static ?string $model = Order::class;
 
