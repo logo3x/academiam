@@ -1,0 +1,151 @@
+/*
+ * Movimiento del panel. Es un añadido sobre el tema de Filament: solo usa opacidad y
+ * transformaciones, y no se aplica si la persona pidió reducir el movimiento.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+        animation: panel-fade-out 0.14s ease-in both;
+    }
+
+    ::view-transition-new(root) {
+        animation: panel-fade-in 0.26s ease-out both;
+    }
+
+    .fi-sidebar {
+        view-transition-name: panel-sidebar;
+    }
+
+    .fi-topbar {
+        view-transition-name: panel-topbar;
+    }
+
+    .fi-header,
+    .fi-page-content > *,
+    .fi-simple-main {
+        animation: panel-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .fi-page-content > :nth-child(2) { animation-delay: 70ms; }
+    .fi-page-content > :nth-child(3) { animation-delay: 140ms; }
+    .fi-page-content > :nth-child(n + 4) { animation-delay: 210ms; }
+
+    .fi-wi-stats-overview-stat {
+        animation: panel-pop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+        transition:
+            transform 0.25s ease-out,
+            box-shadow 0.25s ease-out;
+    }
+
+    .fi-wi-stats-overview-stat:nth-child(1) { animation-delay: 80ms; }
+    .fi-wi-stats-overview-stat:nth-child(2) { animation-delay: 150ms; }
+    .fi-wi-stats-overview-stat:nth-child(3) { animation-delay: 220ms; }
+    .fi-wi-stats-overview-stat:nth-child(4) { animation-delay: 290ms; }
+    .fi-wi-stats-overview-stat:nth-child(n + 5) { animation-delay: 360ms; }
+
+    .fi-wi-stats-overview-stat:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px -16px rgb(21 44 73 / 0.45);
+    }
+
+    .fi-wi-stats-overview-stat-value {
+        animation: panel-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards 0.3s;
+    }
+
+    .fi-ta-row {
+        animation: panel-row 0.4s ease-out backwards;
+    }
+
+    .fi-ta-row:nth-child(2) { animation-delay: 30ms; }
+    .fi-ta-row:nth-child(3) { animation-delay: 60ms; }
+    .fi-ta-row:nth-child(4) { animation-delay: 90ms; }
+    .fi-ta-row:nth-child(5) { animation-delay: 120ms; }
+    .fi-ta-row:nth-child(6) { animation-delay: 150ms; }
+    .fi-ta-row:nth-child(7) { animation-delay: 180ms; }
+    .fi-ta-row:nth-child(8) { animation-delay: 210ms; }
+    .fi-ta-row:nth-child(n + 9) { animation-delay: 240ms; }
+
+    .fi-ta-empty-state {
+        animation: panel-pop 0.45s cubic-bezier(0.34, 1.45, 0.64, 1) backwards 0.15s;
+    }
+
+    .fi-sidebar-item-btn > * {
+        transition: transform 0.2s ease-out;
+    }
+
+    .fi-sidebar-item-btn:hover > * {
+        transform: translateX(3px);
+    }
+
+    .fi-btn,
+    .fi-icon-btn {
+        transition:
+            transform 0.15s ease-out,
+            box-shadow 0.2s ease-out,
+            background-color 0.2s ease-out;
+    }
+
+    .fi-btn:not(:disabled):hover {
+        transform: translateY(-1px);
+    }
+
+    .fi-btn:not(:disabled):active,
+    .fi-icon-btn:not(:disabled):active {
+        transform: scale(0.96);
+    }
+
+    .fi-badge {
+        animation: panel-pop 0.35s cubic-bezier(0.34, 1.45, 0.64, 1) backwards 0.2s;
+    }
+
+    .fi-modal-window .fi-fo-field {
+        animation: panel-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards 0.1s;
+    }
+
+    .fi-tabs-item {
+        transition:
+            color 0.2s ease-out,
+            background-color 0.2s ease-out,
+            transform 0.15s ease-out;
+    }
+
+    .fi-tabs-item:active {
+        transform: scale(0.97);
+    }
+}
+
+@keyframes panel-rise {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+}
+
+@keyframes panel-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+@keyframes panel-row {
+    from {
+        opacity: 0;
+        transform: translateX(-0.5rem);
+    }
+}
+
+@keyframes panel-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes panel-fade-out {
+    to {
+        opacity: 0;
+    }
+}
