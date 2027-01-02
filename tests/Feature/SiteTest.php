@@ -22,6 +22,15 @@ class SiteTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_pages_offer_dark_mode_without_inline_scripts(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('js/theme.js')
+            ->assertSee('data-theme-toggle', false)
+            ->assertDontSee('<script>', false);
+    }
+
     public function test_public_pages_load_with_the_initial_content(): void
     {
         $this->seed(DemoSeeder::class);

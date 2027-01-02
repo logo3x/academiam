@@ -1,6 +1,6 @@
 @props(['course'])
 <figure {{ $attributes }}>
-    <div class="tilt relative rotate-2 rounded-sm bg-white p-2 text-navy shadow-2xl">
+    <div class="tilt relative rotate-2 rounded-sm bg-white p-2 text-ink shadow-2xl">
         <div class="border-2 border-indigo-care p-1">
             <div class="border border-line px-5 py-6 text-center sm:px-8">
                 <img src="{{ asset('images/logo.png') }}" alt="" width="56" height="57" class="mx-auto">

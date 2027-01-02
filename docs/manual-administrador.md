@@ -117,3 +117,7 @@ Ventas, conciliación, estudiantes, constancias, solicitudes y autorizaciones ti
 ## Usuarios
 
 Al crear un docente o un administrador, la persona recibe un enlace para crear su clave. Las cuentas no se eliminan: desmarca **Cuenta activa** para retirar el ingreso.
+
+## Modo oscuro
+
+En el panel, abre el menú de tu usuario (arriba a la derecha) y elige claro, oscuro o el del sistema. La elección también aplica al sitio público en ese equipo.

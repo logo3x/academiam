@@ -39,3 +39,7 @@ Tienes cinco días hábiles después de la compra. En **Mis compras**, abre la o
 ## Tus datos
 
 En **Mi cuenta** actualizas tus datos y retiras el permiso para recibir promociones. Para consultar, corregir o suprimir información, usa **PQR y datos personales**.
+
+## Modo oscuro
+
+El botón con la luna, en el menú, cambia entre modo claro y oscuro. El sitio recuerda tu elección en ese equipo. Si no eliges, sigue la configuración de tu dispositivo.

@@ -1,6 +1,6 @@
 @props(['course', 'heading' => 'h3'])
-@php($tones = ['bg-brand', 'bg-indigo-care', 'bg-slate-care'])
-<article class="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-white lift has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand">
+@php($tones = ['bg-brand', 'bg-indigo-care', 'bg-steel'])
+<article class="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface lift has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-link">
     @if ($course->cover_path)
         <img src="{{ Storage::disk('public')->url($course->cover_path) }}" alt="" class="h-36 w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105" loading="lazy">
     @else
@@ -10,11 +10,11 @@
         </div>
     @endif
     <div class="flex flex-1 flex-col p-5">
-        <{{ $heading }} class="text-lg font-semibold"><a href="{{ route('courses.show', $course) }}" class="outline-none after:absolute after:inset-0 group-hover:text-brand">{{ $course->title }}</a></{{ $heading }}>
+        <{{ $heading }} class="text-lg font-semibold"><a href="{{ route('courses.show', $course) }}" class="outline-none after:absolute after:inset-0 group-hover:text-link">{{ $course->title }}</a></{{ $heading }}>
         <p class="mt-2 line-clamp-2 text-sm text-slate-care">{{ $course->summary }}</p>
         <div class="mt-auto flex items-center justify-between gap-3 pt-5">
             <p class="text-xl font-bold">{{ App\Support\Money::format($course->price) }}</p>
-            <span class="flex items-center gap-1 text-sm font-semibold text-brand" aria-hidden="true">{{ $course->cover_path ? "{$course->hours} horas, ver curso" : 'Ver curso' }}<x-heroicon-m-arrow-right class="nudge size-4" /></span>
+            <span class="flex items-center gap-1 text-sm font-semibold text-link" aria-hidden="true">{{ $course->cover_path ? "{$course->hours} horas, ver curso" : 'Ver curso' }}<x-heroicon-m-arrow-right class="nudge size-4" /></span>
         </div>
     </div>
 </article>

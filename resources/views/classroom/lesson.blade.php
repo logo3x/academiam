@@ -10,7 +10,7 @@
     <div class="space-y-6">
         <p class="-mt-3 text-sm text-slate-care">Lección {{ $position }} de {{ $course->lessons->count() }}{{ $isCompleted ? ', vista' : '' }}</p>
         @if ($embedUrl)
-            <iframe src="{{ $embedUrl }}" title="Video: {{ $lesson->title }}" class="aspect-video w-full rounded-lg bg-navy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <iframe src="{{ $embedUrl }}" title="Video: {{ $lesson->title }}" class="aspect-video w-full rounded-lg bg-ink" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         @elseif ($lesson->video_url)
             <a class="btn btn-secondary" href="{{ $lesson->video_url }}" target="_blank" rel="noopener noreferrer">Abrir el video en otra ventana</a>
         @endif

@@ -149,3 +149,8 @@
         opacity: 0;
     }
 }
+
+/* El logo tiene fondo blanco: en modo oscuro se recorta en círculo para que no se vea un cuadro. */
+.fi-logo {
+    border-radius: 9999px;
+}

@@ -4,7 +4,7 @@
     $buyUrl = route('checkout.create', ['curso', $course->slug]);
 @endphp
 <x-layout :title="$course->title" :description="$course->summary">
-    <div class="bg-navy text-white">
+    <div class="bg-ink text-white">
         <div class="mx-auto max-w-6xl px-4 py-10 lg:py-14">
             <div class="lg:max-w-[calc(100%-24rem)]">
                 <p class="enter text-sm"><a class="underline underline-offset-4" href="{{ route('courses.index') }}">Cursos</a> / <a class="underline underline-offset-4" href="{{ route('courses.index', ['categoria' => $course->category->slug]) }}">{{ $course->category->name }}</a></p>
@@ -47,7 +47,7 @@
                         $course->teacher ? "Docente: {$course->teacher->name}" : null,
                         config('academia.withdrawal_business_days').' días hábiles para el retracto',
                     ]) as $benefit)
-                        <li class="flex gap-2"><x-heroicon-m-check class="mt-0.5 size-5 shrink-0 text-approved" aria-hidden="true" />{{ $benefit }}</li>
+                        <li class="flex gap-2"><x-heroicon-m-check class="mt-0.5 size-5 shrink-0 text-positive" aria-hidden="true" />{{ $benefit }}</li>
                     @endforeach
                 </ul>
                 <p class="text-sm text-slate-care">Educación informal. No conduce a título.</p>
@@ -64,7 +64,7 @@
                     <h2 class="text-2xl font-semibold">Qué vas a aprender</h2>
                     <ul class="mt-4 grid gap-3 sm:grid-cols-2">
                         @foreach (preg_split('/\R+/', trim($course->objectives)) as $objective)
-                            <li class="flex gap-2"><x-heroicon-m-check class="mt-0.5 size-5 shrink-0 text-approved" aria-hidden="true" /><span>{{ $objective }}</span></li>
+                            <li class="flex gap-2"><x-heroicon-m-check class="mt-0.5 size-5 shrink-0 text-positive" aria-hidden="true" /><span>{{ $objective }}</span></li>
                         @endforeach
                     </ul>
                 </section>
@@ -94,7 +94,7 @@
     </div>
 
     @unless ($canStudy)
-        <div class="sticky bottom-0 z-10 mt-10 border-t border-line bg-white lg:hidden">
+        <div class="sticky bottom-0 z-10 mt-10 border-t border-line bg-surface lg:hidden">
             <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
                 <p class="text-xl font-bold">{{ $price }}</p>
                 <a href="{{ $buyUrl }}" class="btn btn-primary">Comprar</a>

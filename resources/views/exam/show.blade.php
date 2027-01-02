@@ -5,13 +5,13 @@
             <p class="whitespace-pre-line">{{ $exam->instructions }}</p>
         @endif
         <dl class="grid gap-4 sm:grid-cols-3">
-            <div class="border-t-4 border-brand pt-3"><dt class="text-sm text-slate-care">Nota mínima</dt><dd class="text-xl font-bold">{{ $exam->passing_score }} %</dd></div>
-            <div class="border-t-4 border-brand pt-3"><dt class="text-sm text-slate-care">Tiempo</dt><dd class="text-xl font-bold">{{ $exam->time_limit_minutes ? "{$exam->time_limit_minutes} minutos" : 'Sin límite' }}</dd></div>
-            <div class="border-t-4 border-brand pt-3"><dt class="text-sm text-slate-care">Intentos disponibles</dt><dd class="text-xl font-bold">{{ $enrollment->remainingAttempts() }} de {{ $enrollment->allowedAttempts() }}</dd></div>
+            <div class="border-t-4 border-link pt-3"><dt class="text-sm text-slate-care">Nota mínima</dt><dd class="text-xl font-bold">{{ $exam->passing_score }} %</dd></div>
+            <div class="border-t-4 border-link pt-3"><dt class="text-sm text-slate-care">Tiempo</dt><dd class="text-xl font-bold">{{ $exam->time_limit_minutes ? "{$exam->time_limit_minutes} minutos" : 'Sin límite' }}</dd></div>
+            <div class="border-t-4 border-link pt-3"><dt class="text-sm text-slate-care">Intentos disponibles</dt><dd class="text-xl font-bold">{{ $enrollment->remainingAttempts() }} de {{ $enrollment->allowedAttempts() }}</dd></div>
         </dl>
 
         @if ($enrollment->hasPassedExam())
-            <p class="rounded-md bg-approved-soft p-4 text-approved">Aprobaste esta evaluación.</p>
+            <p class="rounded-md bg-approved-soft p-4 text-positive">Aprobaste esta evaluación.</p>
         @elseif ($openAttempt)
             <a class="btn btn-primary" href="{{ route('exam.question', [$course, $openAttempt->id, 1]) }}">Continuar el intento {{ $openAttempt->number }}</a>
         @elseif (! $enrollment->hasCompletedLessons())

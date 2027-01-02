@@ -1,5 +1,5 @@
 <x-layout title="Cursos">
-    <section class="bg-navy text-white">
+    <section class="bg-ink text-white">
         <form action="{{ route('courses.index') }}" role="search" class="mx-auto max-w-6xl px-4 py-10">
             <h1 class="text-3xl font-bold">Cursos virtuales</h1>
             <div class="mt-5 grid gap-3 text-navy sm:grid-cols-[2fr_1fr_1fr_auto]">
@@ -35,9 +35,9 @@
     <div class="mx-auto max-w-6xl px-4 py-8">
         <nav aria-label="Categorías" class="flex flex-wrap gap-2 text-sm">
             @php($pill = 'inline-flex min-h-11 items-center rounded-full border px-4 transition-colors')
-            <a href="{{ route('courses.index', request()->except(['categoria', 'page'])) }}" @class([$pill, 'border-navy bg-navy text-white' => $activeCategory === '', 'border-line hover:bg-sky-care' => $activeCategory !== ''])>Todos</a>
+            <a href="{{ route('courses.index', request()->except(['categoria', 'page'])) }}" @class([$pill, 'border-link bg-brand text-white' => $activeCategory === '', 'border-line hover:bg-sky-care' => $activeCategory !== ''])>Todos</a>
             @foreach ($categories as $category)
-                <a href="{{ route('courses.index', ['categoria' => $category->slug] + request()->except(['categoria', 'page'])) }}" @class([$pill, 'border-navy bg-navy text-white' => $activeCategory === $category->slug, 'border-line hover:bg-sky-care' => $activeCategory !== $category->slug])>{{ $category->name }}</a>
+                <a href="{{ route('courses.index', ['categoria' => $category->slug] + request()->except(['categoria', 'page'])) }}" @class([$pill, 'border-link bg-brand text-white' => $activeCategory === $category->slug, 'border-line hover:bg-sky-care' => $activeCategory !== $category->slug])>{{ $category->name }}</a>
             @endforeach
         </nav>
 

@@ -23,6 +23,27 @@ if (menuButton) {
     });
 }
 
+/* Modo claro u oscuro. La preferencia es la misma del panel de administración. */
+const themeToggle = document.querySelector('[data-theme-toggle]');
+
+if (themeToggle) {
+    const root = document.documentElement;
+    const reflect = () => themeToggle.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+
+    themeToggle.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+
+        try {
+            localStorage.setItem('filament:theme:mode', isDark ? 'dark' : 'light');
+        } catch {
+            /* Sin almacenamiento el cambio dura hasta salir de la página. */
+        }
+
+        reflect();
+    });
+    reflect();
+}
+
 /* Mostrar u ocultar la clave */
 document.addEventListener('click', (event) => {
     const button = closest(event, '[data-password-toggle]');

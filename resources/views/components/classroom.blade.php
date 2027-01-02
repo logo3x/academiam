@@ -2,7 +2,7 @@
 @php
     $course = $enrollment->course;
     $completed = $enrollment->lessonCompletions->pluck('lesson_id');
-    $item = 'flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-white';
+    $item = 'flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-surface';
 @endphp
 <x-layout :title="$title" :index="false">
     <div class="mx-auto grid max-w-6xl lg:grid-cols-[18rem_1fr]">
@@ -22,7 +22,7 @@
                 @foreach ($course->lessons as $lesson)
                     <li>
                         <a href="{{ route('classroom.lesson', [$course, $lesson]) }}" @class([$item, 'bg-sky-care font-semibold' => $activeLesson?->is($lesson)]) @if ($activeLesson?->is($lesson)) aria-current="page" @endif>
-                            <span aria-hidden="true" @class(['flex size-5 shrink-0 items-center justify-center rounded-full border text-xs', 'border-approved bg-approved text-white' => $completed->contains($lesson->id), 'border-slate-400' => ! $completed->contains($lesson->id)])>{{ $completed->contains($lesson->id) ? '✓' : '' }}</span>
+                            <span aria-hidden="true" @class(['flex size-5 shrink-0 items-center justify-center rounded-full border text-xs', 'border-positive bg-approved text-white' => $completed->contains($lesson->id), 'border-slate-400' => ! $completed->contains($lesson->id)])>{{ $completed->contains($lesson->id) ? '✓' : '' }}</span>
                             <span>{{ $loop->iteration }}. {{ $lesson->title }}@if ($completed->contains($lesson->id))<span class="sr-only"> (vista)</span>@endif</span>
                         </a>
                     </li>
@@ -30,7 +30,7 @@
                 @if ($course->exam)
                     <li>
                         <a href="{{ route('exam.show', $course) }}" @class([$item, 'bg-sky-care font-semibold' => request()->routeIs('exam.*')])>
-                            <span aria-hidden="true" @class(['flex size-5 shrink-0 items-center justify-center rounded-full border text-xs', 'border-approved bg-approved text-white' => $enrollment->hasPassedExam(), 'border-slate-400' => ! $enrollment->hasPassedExam()])>{{ $enrollment->hasPassedExam() ? '✓' : '' }}</span>
+                            <span aria-hidden="true" @class(['flex size-5 shrink-0 items-center justify-center rounded-full border text-xs', 'border-positive bg-approved text-white' => $enrollment->hasPassedExam(), 'border-slate-400' => ! $enrollment->hasPassedExam()])>{{ $enrollment->hasPassedExam() ? '✓' : '' }}</span>
                             <span>{{ $course->exam->title }}</span>
                         </a>
                     </li>

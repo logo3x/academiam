@@ -6,7 +6,7 @@
             'Envíanos la lista' => 'Cada participante recibe un correo para crear su clave.',
             'Tu equipo estudia' => 'Cada persona avanza a su ritmo y descarga su constancia al aprobar.',
         ] as $step => $detail)
-            <li class="border-t-4 border-brand pt-4">
+            <li class="border-t-4 border-link pt-4">
                 <h2 class="text-lg font-semibold">{{ $loop->iteration }}. {{ $step }}</h2>
                 <p class="mt-1 text-slate-care">{{ $detail }}</p>
             </li>

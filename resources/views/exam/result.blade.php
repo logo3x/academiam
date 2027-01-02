@@ -2,10 +2,10 @@
 <x-classroom :$enrollment :title="'Resultado del intento '.$attempt->number">
     <div class="space-y-6">
         <div class="card relative overflow-hidden" @if ($attempt->passed) data-celebrate @endif>
-            <p @class(['text-xl font-semibold', 'text-approved' => $attempt->passed])>{{ $attempt->passed ? 'Aprobaste la evaluación' : 'No alcanzaste la nota mínima' }}</p>
+            <p @class(['text-xl font-semibold', 'text-positive' => $attempt->passed])>{{ $attempt->passed ? 'Aprobaste la evaluación' : 'No alcanzaste la nota mínima' }}</p>
             <p class="mt-2 text-6xl font-bold tabular-nums"><span data-count>{{ $attempt->score }}</span> %</p>
             <div class="relative mt-5 h-3 rounded-full bg-line" aria-hidden="true">
-                <div class="bar-fill h-3 rounded-full {{ $attempt->passed ? 'bg-approved' : 'bg-slate-care' }}" style="width: {{ $attempt->score }}%"></div>
+                <div class="bar-fill h-3 rounded-full {{ $attempt->passed ? 'bg-approved' : 'bg-steel' }}" style="width: {{ $attempt->score }}%"></div>
                 <div class="absolute -inset-y-1.5 w-0.5 bg-navy" style="left: {{ $attempt->passing_score }}%"></div>
             </div>
             <p class="mt-3 text-sm text-slate-care">Nota mínima: {{ $attempt->passing_score }} %</p>
@@ -28,7 +28,7 @@
                         @php($isCorrect = $exams->isCorrect($question, $attempt->answers[$index] ?? []))
                         <li class="py-4">
                             <p class="font-medium">{{ $question['statement'] }}</p>
-                            <p class="mt-1 text-sm font-semibold {{ $isCorrect ? 'text-approved' : 'text-red-700' }}">{{ $isCorrect ? 'Correcta' : 'Incorrecta' }}</p>
+                            <p class="mt-1 text-sm font-semibold {{ $isCorrect ? 'text-positive' : 'text-red-700' }}">{{ $isCorrect ? 'Correcta' : 'Incorrecta' }}</p>
                             @unless ($isCorrect)
                                 <p class="text-sm">Respuesta: {{ collect($question['options'])->where('is_correct', true)->pluck('text')->implode('; ') }}</p>
                             @endunless

@@ -4,7 +4,7 @@
     <div class="flex items-baseline justify-between gap-3">
         <label for="{{ $name }}" class="text-sm font-medium">{{ $label }}@unless ($required) <span class="font-normal text-slate-care">(opcional)</span>@endunless</label>
         @if ($type === 'password')
-            <button type="button" class="text-sm text-brand underline" data-password-toggle aria-controls="{{ $name }}" aria-pressed="false" aria-label="Mostrar {{ Str::lcfirst($label) }}">Mostrar</button>
+            <button type="button" class="text-sm text-link underline" data-password-toggle aria-controls="{{ $name }}" aria-pressed="false" aria-label="Mostrar {{ Str::lcfirst($label) }}">Mostrar</button>
         @endif
     </div>
     <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" class="input"

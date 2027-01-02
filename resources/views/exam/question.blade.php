@@ -8,7 +8,7 @@
                 <div class="flex items-center gap-4 text-sm">
                     <p>Intento {{ $attempt->number }} de {{ $enrollment->allowedAttempts() }}</p>
                     @if ($attempt->expires_at)
-                        <p class="rounded-md bg-white px-3 py-1">Tiempo <strong role="timer" class="tabular-nums" data-seconds-left="{{ max(0, (int) now()->diffInSeconds($attempt->expires_at)) }}">{{ now()->diff($attempt->expires_at)->format('%H:%I:%S') }}</strong></p>
+                        <p class="rounded-md bg-surface px-3 py-1">Tiempo <strong role="timer" class="tabular-nums" data-seconds-left="{{ max(0, (int) now()->diffInSeconds($attempt->expires_at)) }}">{{ now()->diff($attempt->expires_at)->format('%H:%I:%S') }}</strong></p>
                     @endif
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <ol class="mt-3 flex flex-wrap gap-2">
                     @foreach ($answered as $index => $isAnswered)
                         <li>
-                            <button name="go" value="{{ $index + 1 }}" @class(['size-11 rounded-md border text-sm font-semibold transition-colors', 'ring-2 ring-navy ring-offset-2' => $index + 1 === $number, 'border-brand bg-brand text-white' => $isAnswered, 'border-slate-400 bg-white hover:bg-sky-care' => ! $isAnswered])
+                            <button name="go" value="{{ $index + 1 }}" @class(['size-11 rounded-md border text-sm font-semibold transition-colors', 'ring-2 ring-navy ring-offset-2 ring-offset-mist' => $index + 1 === $number, 'border-brand bg-brand text-white' => $isAnswered, 'border-slate-400 bg-surface hover:bg-sky-care' => ! $isAnswered])
                                 @if ($index + 1 === $number) aria-current="true" @endif
                                 aria-label="Pregunta {{ $index + 1 }}, {{ $isAnswered ? 'respondida' : 'sin responder' }}">{{ $index + 1 }}</button>
                         </li>

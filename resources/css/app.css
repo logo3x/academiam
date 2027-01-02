@@ -4,12 +4,21 @@
 @import '@fontsource/poppins/latin-700.css';
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
     --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
+    --color-ink: #152c49;
+    --color-steel: #4a5f82;
     --color-navy: #152c49;
+    --color-canvas: #ffffff;
+    --color-surface: #ffffff;
+    --color-link: #08478a;
+    --color-link-strong: #06366a;
+    --color-positive: #0b6b4f;
     --color-brand: #08478a;
     --color-brand-dark: #06366a;
     --color-indigo-care: #1c396b;
@@ -25,6 +34,35 @@
 }
 
 @layer base {
+    /*
+     * Modo oscuro. Las clases no cambian: cambian los valores de los colores.
+     * Los fondos oscuros de marca (ink, steel, approved) son iguales en ambos modos.
+     */
+    .dark {
+        color-scheme: dark;
+
+        --color-navy: #e7eef8;
+        --color-canvas: #0a1422;
+        --color-surface: #111f33;
+        --color-mist: #0e1a2b;
+        --color-sky-care: #1b2f4d;
+        --color-line: #2b3f5e;
+        --color-slate-care: #a9b9d3;
+        --color-brand: #1d63b3;
+        --color-brand-dark: #2a73c5;
+        --color-link: #8fc2ff;
+        --color-link-strong: #c2deff;
+        --color-positive: #6fdcb3;
+        --color-approved-soft: #0f3a2e;
+        --color-slate-400: #55698a;
+        --color-red-50: #3a1219;
+        --color-red-100: #4a1520;
+        --color-red-700: #ff8f96;
+        --color-red-900: #ffd5d8;
+        --color-amber-100: #4a3608;
+        --color-amber-900: #ffe2a6;
+    }
+
     html {
         @apply scroll-pt-20 motion-safe:scroll-smooth;
     }
@@ -44,11 +82,11 @@
     }
 
     body {
-        @apply bg-white text-base leading-relaxed text-navy antialiased;
+        @apply bg-canvas text-base leading-relaxed text-navy antialiased transition-colors duration-300;
     }
 
     :focus-visible {
-        @apply outline-2 outline-offset-2 outline-brand;
+        @apply outline-2 outline-offset-2 outline-link;
     }
 
     button:not(:disabled) {
@@ -67,15 +105,15 @@
     }
 
     .btn-light {
-        @apply bg-white text-navy hover:bg-sky-care;
+        @apply bg-white text-ink hover:bg-[#e9f0f8];
     }
 
     .link {
-        @apply text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand-dark hover:decoration-brand-dark;
+        @apply text-link underline decoration-link/40 underline-offset-4 transition-colors hover:text-link-strong hover:decoration-link-strong;
     }
 
     .choice {
-        @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-slate-400 bg-white px-4 py-3 transition-colors hover:border-brand has-checked:border-brand has-checked:bg-sky-care has-checked:ring-1 has-checked:ring-brand;
+        @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-slate-400 bg-surface px-4 py-3 transition-colors hover:border-link has-checked:border-link has-checked:bg-sky-care has-checked:ring-1 has-checked:ring-link;
     }
 
     .notice {
@@ -87,15 +125,15 @@
     }
 
     .btn-secondary {
-        @apply border border-line bg-white text-navy hover:bg-sky-care;
+        @apply border border-line bg-surface text-navy hover:bg-sky-care;
     }
 
     .card {
-        @apply rounded-lg border border-line bg-white p-5 sm:p-6;
+        @apply rounded-lg border border-line bg-surface p-5 sm:p-6;
     }
 
     .input {
-        @apply mt-1 block min-h-11 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-navy transition-colors hover:border-slate-care focus:border-brand aria-invalid:border-red-700 aria-invalid:bg-red-50;
+        @apply mt-1 block min-h-11 w-full rounded-md border border-slate-400 bg-surface px-3 py-2 text-navy transition-colors hover:border-slate-care focus:border-link aria-invalid:border-red-700 aria-invalid:bg-red-50;
     }
 
     .input[type='file'] {
@@ -119,7 +157,7 @@
     }
 
     .prose-care a {
-        @apply text-brand underline;
+        @apply text-link underline;
     }
 
     .prose-care img {

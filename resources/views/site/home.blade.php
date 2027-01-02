@@ -1,5 +1,5 @@
 <x-layout>
-    <section class="relative overflow-hidden bg-navy text-white">
+    <section class="relative overflow-hidden bg-ink text-white">
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-[1.2fr_1fr] md:py-16">
             <div>
@@ -83,7 +83,7 @@
             <h2 class="text-3xl font-bold" data-reveal>Líneas de servicio</h2>
             <ul class="mt-6 grid gap-x-10 sm:grid-cols-2" data-reveal-children>
                 @foreach ($services as $service)
-                    <li class="border-b border-line"><a class="group flex items-center justify-between gap-3 py-3.5 font-medium transition-colors hover:text-brand" href="{{ route('services.show', $service) }}">{{ $service->name }}<x-heroicon-m-chevron-right class="nudge size-5 shrink-0 text-slate-care group-hover:text-brand" aria-hidden="true" /></a></li>
+                    <li class="border-b border-line"><a class="group flex items-center justify-between gap-3 py-3.5 font-medium transition-colors hover:text-link" href="{{ route('services.show', $service) }}">{{ $service->name }}<x-heroicon-m-chevron-right class="nudge size-5 shrink-0 text-slate-care group-hover:text-link" aria-hidden="true" /></a></li>
                 @endforeach
             </ul>
         </section>

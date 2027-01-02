@@ -31,7 +31,7 @@
                     <button class="btn btn-secondary">Aplicar</button>
                 </div>
                 @if ($quote->coupon)
-                    <p class="mt-2 text-sm font-medium text-approved">Cupón aplicado: ahorras {{ Money::format($quote->discount) }}.</p>
+                    <p class="mt-2 text-sm font-medium text-positive">Cupón aplicado: ahorras {{ Money::format($quote->discount) }}.</p>
                 @endif
                 @if ($couponError)
                     <p role="alert" class="mt-2 text-sm text-red-700">{{ $couponError }}</p>
@@ -114,7 +114,7 @@
                         <div class="flex justify-between"><dt>Cupos</dt><dd>{{ $quote->quantity }}</dd></div>
                     @endif
                     @if ($quote->discount > 0)
-                        <div class="flex justify-between text-approved"><dt>Descuento ({{ $quote->coupon->code }})</dt><dd>- {{ Money::format($quote->discount) }}</dd></div>
+                        <div class="flex justify-between text-positive"><dt>Descuento ({{ $quote->coupon->code }})</dt><dd>- {{ Money::format($quote->discount) }}</dd></div>
                     @endif
                     <div class="flex justify-between border-t border-line pt-3 text-2xl font-bold"><dt>Total</dt><dd>{{ Money::format($quote->total) }}</dd></div>
                 </dl>
