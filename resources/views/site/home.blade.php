@@ -7,7 +7,7 @@
                 <p class="enter mt-5 max-w-lg text-lg text-white/85" style="--i: 1">{{ App\Models\Setting::read('hero_text') }}</p>
                 <form action="{{ route('courses.index') }}" role="search" class="enter mt-8 flex max-w-lg gap-2" style="--i: 2">
                     <label for="buscar" class="sr-only">Buscar curso</label>
-                    <input id="buscar" name="buscar" type="search" class="input mt-0" placeholder="¿Qué necesitas aprender?">
+                    <input id="buscar" name="buscar" type="search" maxlength="100" class="input mt-0" placeholder="¿Qué necesitas aprender?">
                     <button class="btn btn-light">Buscar</button>
                 </form>
                 @if ($categories->isNotEmpty())

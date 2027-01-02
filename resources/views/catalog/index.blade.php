@@ -5,7 +5,7 @@
             <div class="mt-5 grid gap-3 text-navy sm:grid-cols-[2fr_1fr_1fr_auto]">
                 <div>
                     <label for="buscar" class="text-sm text-white">Buscar</label>
-                    <input id="buscar" name="buscar" type="search" value="{{ $search }}" class="input" placeholder="Por ejemplo: SST">
+                    <input id="buscar" name="buscar" type="search" value="{{ $search }}" class="input" maxlength="100" placeholder="Por ejemplo: SST">
                 </div>
                 <div>
                     <label for="duracion" class="text-sm text-white">Duración</label>

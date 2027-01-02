@@ -3,10 +3,10 @@
         @csrf
         @method('put')
         <h2 class="text-lg font-semibold sm:col-span-2">Mis datos</h2>
-        <x-field name="name" label="Nombre completo" :value="$user->name" class="sm:col-span-2" hint="Así aparecerá en las próximas constancias. Para corregir una ya expedida, radica una PQR." />
+        <x-field name="name" label="Nombre completo" :value="$user->name" class="sm:col-span-2" autocomplete="name" hint="Así aparecerá en las próximas constancias. Para corregir una ya expedida, radica una PQR." />
         <x-document-type :value="$user->document_type" />
         <x-field name="document_number" label="Número de documento" :value="$user->document_number" />
-        <x-field name="phone" label="Celular" type="tel" :value="$user->phone" />
+        <x-field name="phone" label="Celular" type="tel" :value="$user->phone" autocomplete="tel" />
         <div>
             <p class="text-sm font-medium">Correo</p>
             <p class="mt-3">{{ $user->email }}</p>

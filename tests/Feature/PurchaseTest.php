@@ -25,6 +25,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -34,7 +35,7 @@ class PurchaseTest extends TestCase
 
     private const BUYER = [
         'purchase_for' => 'self', 'buyer_name' => 'Ana Pérez', 'buyer_document_type' => 'CC', 'buyer_document_number' => '1098',
-        'buyer_phone' => '300', 'payment_method' => 'transfer', 'accept_terms' => '1',
+        'buyer_phone' => '3001112233', 'payment_method' => 'transfer', 'accept_terms' => '1',
     ];
 
     private User $user;
@@ -259,6 +260,16 @@ class PurchaseTest extends TestCase
 
         $this->actingAs($this->user)->get(route('orders.show', $order))->assertNotFound();
         $this->post(route('orders.withdraw', $order))->assertNotFound();
+    }
+
+    public function test_buying_for_another_person_rejects_the_buyers_own_email(): void
+    {
+        $this->actingAs($this->user)->post("/comprar/curso/{$this->course->slug}", [
+            ...self::BUYER, 'purchase_for' => 'other', 'student_name' => 'Yo Mismo', 'student_email' => Str::upper($this->user->email),
+            'student_document_type' => 'CC', 'student_document_number' => '55',
+        ])->assertSessionHasErrors('student_email');
+
+        $this->assertSame(0, Order::query()->count());
     }
 
     public function test_buying_for_another_person_creates_and_invites_the_student(): void

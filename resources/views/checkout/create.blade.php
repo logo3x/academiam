@@ -54,10 +54,10 @@
                     @if ($purchaseFor === 'company')
                         <x-field name="company_name" label="Empresa" class="sm:col-span-2" autocomplete="organization" />
                     @endif
-                    <x-field name="buyer_name" label="Nombre completo" :value="$user->name" class="sm:col-span-2" />
+                    <x-field name="buyer_name" label="Nombre completo" :value="$user->name" class="sm:col-span-2" autocomplete="name" />
                     <x-document-type name="buyer_document_type" :value="$user->document_type" />
                     <x-field name="buyer_document_number" label="Número de documento" :value="$user->document_number" />
-                    <x-field name="buyer_phone" label="Celular" type="tel" :value="$user->phone" />
+                    <x-field name="buyer_phone" label="Celular" type="tel" :value="$user->phone" autocomplete="tel" />
                     <div>
                         <p class="text-sm font-medium">Correo</p>
                         <p class="mt-3 break-all">{{ $user->email }}</p>
@@ -70,10 +70,10 @@
                             <h2 class="text-lg font-semibold">Datos del estudiante</h2>
                             <p class="text-sm text-slate-care">La constancia saldrá a este nombre. Le enviaremos el acceso a su correo.</p>
                         </div>
-                        <x-field name="student_name" label="Nombre completo" class="sm:col-span-2" />
+                        <x-field name="student_name" label="Nombre completo" class="sm:col-span-2" autocomplete="off" />
                         <x-document-type name="student_document_type" />
                         <x-field name="student_document_number" label="Número de documento" />
-                        <x-field name="student_email" label="Correo" type="email" class="sm:col-span-2" />
+                        <x-field name="student_email" label="Correo" type="email" class="sm:col-span-2" autocomplete="off" />
                     </div>
                 @endif
 
@@ -120,8 +120,8 @@
                 </dl>
                 <p class="text-sm text-slate-care">No hay cobros adicionales. Tienes {{ config('academia.withdrawal_business_days') }} días hábiles para ejercer el <a class="link" href="{{ route('pages.show', 'retracto') }}" target="_blank">derecho de retracto</a>.</p>
                 <div>
-                    <label class="flex items-start gap-3 text-sm">
-                        <input type="checkbox" name="accept_terms" value="1" form="checkout" class="mt-1 size-4 shrink-0 accent-brand" required>
+                    <label class="flex min-h-11 items-start gap-3 py-2.5 text-sm">
+                        <input type="checkbox" name="accept_terms" value="1" form="checkout" class="mt-1 size-4 shrink-0 accent-brand" required @error('accept_terms') aria-invalid="true" aria-describedby="accept_terms-error" @enderror>
                         <span>Acepto los <a class="link" href="{{ route('pages.show', 'terminos') }}" target="_blank">términos y condiciones</a> y el <a class="link" href="{{ route('pages.show', 'privacidad') }}" target="_blank">tratamiento de datos</a>.@if ($purchaseFor !== 'self') Tengo autorización para entregar los datos de los estudiantes.@endif</span>
                     </label>
                     <x-error name="accept_terms" />

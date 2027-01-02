@@ -158,6 +158,14 @@ return [
     'uppercase' => 'El campo :attribute debe estar en mayúscula.',
     'url' => 'El campo :attribute debe ser una URL válida.',
     'uuid' => 'El campo :attribute debe ser un UUID válido.',
+    'custom' => [
+        'phone' => ['regex' => 'Escribe un celular válido, por ejemplo 300 123 4567.'],
+        'buyer_phone' => ['regex' => 'Escribe un celular válido, por ejemplo 300 123 4567.'],
+        'document_number' => ['regex' => 'El número de documento solo lleva letras, números y guiones.'],
+        'buyer_document_number' => ['regex' => 'El número de documento solo lleva letras, números y guiones.'],
+        'student_document_number' => ['regex' => 'El número de documento solo lleva letras, números y guiones.'],
+    ],
+
     'attributes' => [
         'address' => 'dirección',
         'affiliate_url' => 'URL de afiliado',

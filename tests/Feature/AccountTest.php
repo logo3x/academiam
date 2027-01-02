@@ -139,7 +139,7 @@ class AccountTest extends TestCase
     public function test_a_user_can_update_data_and_withdraw_marketing_consent(): void
     {
         $user = User::factory()->withConsent()->create();
-        $data = ['name' => 'Nombre Nuevo', 'document_type' => 'CE', 'document_number' => 'AB123', 'phone' => '300'];
+        $data = ['name' => 'Nombre Nuevo', 'document_type' => 'CE', 'document_number' => 'AB123', 'phone' => '300 111 2233'];
 
         $this->actingAs($user)->put('/mi-cuenta', [...$data, 'accept_marketing' => '1'])->assertSessionHasNoErrors();
         $this->assertSame(1, $user->consents()->active()->where('purpose', ConsentPurpose::Marketing)->count());

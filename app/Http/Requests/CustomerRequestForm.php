@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\RequestType;
+use App\Support\FieldRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -15,7 +16,7 @@ class CustomerRequestForm extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => ['nullable', 'string', 'max:30', FieldRules::PHONE],
             'company' => ['nullable', 'string', 'max:255'],
             'type' => ['required', Rule::in($this->allowedTypes())],
             'service_id' => ['nullable', Rule::exists('services', 'id')->where('is_active', true)],

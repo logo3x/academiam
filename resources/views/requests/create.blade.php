@@ -19,7 +19,7 @@
         <x-field name="subject" label="Asunto" class="sm:col-span-2" />
         <div class="sm:col-span-2">
             <label for="message" class="text-sm font-medium">Mensaje</label>
-            <textarea id="message" name="message" rows="6" class="input" maxlength="5000" required>{{ old('message') }}</textarea>
+            <textarea id="message" name="message" rows="6" class="input" maxlength="5000" required @error('message') aria-invalid="true" aria-describedby="message-error" @enderror>{{ old('message') }}</textarea>
             <x-error name="message" />
         </div>
         <div class="sm:col-span-2">

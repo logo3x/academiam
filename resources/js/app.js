@@ -44,6 +44,9 @@ if (themeToggle) {
     reflect();
 }
 
+/* Tras un envío con errores, el foco va al primer campo por corregir. */
+document.querySelector('main [aria-invalid="true"]')?.focus();
+
 /* Mostrar u ocultar la clave */
 document.addEventListener('click', (event) => {
     const button = closest(event, '[data-password-toggle]');

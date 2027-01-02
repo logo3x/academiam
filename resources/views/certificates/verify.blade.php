@@ -33,6 +33,8 @@
                 @endforeach
             </dl>
         </div>
+    @elseif (request()->has('folio') && $folio === '')
+        <p role="alert" class="mt-6 rounded-md bg-amber-100 p-4 text-amber-900">Escribe el folio que aparece en la constancia.</p>
     @elseif ($folio !== '')
         <p role="alert" class="mt-6 rounded-md bg-red-100 p-4 text-red-900">No existe una constancia con ese folio. Revisa que esté completo.</p>
     @endif

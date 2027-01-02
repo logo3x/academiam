@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\DocumentType;
+use App\Support\FieldRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
@@ -18,8 +19,8 @@ class RegisterRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'document_type' => ['required', Rule::enum(DocumentType::class)],
-            'document_number' => ['required', 'string', 'max:30', 'regex:/^[A-Za-z0-9\-]+$/'],
-            'phone' => ['required', 'string', 'max:30'],
+            'document_number' => ['required', 'string', 'max:30', FieldRules::DOCUMENT_NUMBER],
+            'phone' => ['required', 'string', 'max:30', FieldRules::PHONE],
             'password' => ['required', 'confirmed', Password::defaults()],
             'accept_policy' => ['accepted'],
             'accept_marketing' => ['nullable', 'boolean'],
